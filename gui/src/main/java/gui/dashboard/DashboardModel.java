@@ -9,6 +9,7 @@ import widgets.WidgetPanel;
 import java.beans.PropertyChangeListener;
 
 public class DashboardModel {
+    //JavaFX Properties
     private final StringProperty statusMessage =
             new SimpleStringProperty("Dashboard ready");
     private final ObservableList<WidgetPanel> widgets =

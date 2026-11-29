@@ -1,27 +1,27 @@
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/AlarmEvent.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/Client_101.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/Client_102.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/EmergencyCallCenter.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/FireDepartment.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/Hospital.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/PoliceDepartment.java
-/home/zendard/repos/labsessies/Framework/src/main/java/alarmevent/Server.java
-/home/zendard/repos/labsessies/Framework/src/main/java/event/Event.java
-/home/zendard/repos/labsessies/Framework/src/main/java/event/EventBroker.java
-/home/zendard/repos/labsessies/Framework/src/main/java/event/EventListener.java
-/home/zendard/repos/labsessies/Framework/src/main/java/event/EventPublisher.java
-/home/zendard/repos/labsessies/Framework/src/main/java/eventbroker/Event.java
-/home/zendard/repos/labsessies/Framework/src/main/java/eventbroker/EventBroker.java
-/home/zendard/repos/labsessies/Framework/src/main/java/eventbroker/EventListener.java
-/home/zendard/repos/labsessies/Framework/src/main/java/eventbroker/EventPublisher.java
-/home/zendard/repos/labsessies/Framework/src/main/java/greeter/Client.java
-/home/zendard/repos/labsessies/Framework/src/main/java/greeter/Server.java
-/home/zendard/repos/labsessies/Framework/src/main/java/module-info.java
-/home/zendard/repos/labsessies/Framework/src/main/java/network/Connection.java
-/home/zendard/repos/labsessies/Framework/src/main/java/network/ConnectionListener.java
-/home/zendard/repos/labsessies/Framework/src/main/java/network/Network.java
-/home/zendard/repos/labsessies/Framework/src/main/java/parallelgreeter/Server.java
-/home/zendard/repos/labsessies/Framework/src/main/java/serialization/Client.java
-/home/zendard/repos/labsessies/Framework/src/main/java/serialization/Person.java
-/home/zendard/repos/labsessies/Framework/src/main/java/serialization/PhoneNumber.java
-/home/zendard/repos/labsessies/Framework/src/main/java/serialization/Server.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\AlarmEvent.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\Client_101.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\Client_102.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\EmergencyCallCenter.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\FireDepartment.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\Hospital.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\PoliceDepartment.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\alarmevent\Server.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\event\Event.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\event\EventBroker.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\event\EventListener.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\event\EventPublisher.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\eventbroker\Event.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\eventbroker\EventBroker.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\eventbroker\EventListener.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\eventbroker\EventPublisher.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\greeter\Client.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\greeter\Server.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\module-info.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\network\Connection.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\network\ConnectionListener.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\network\Network.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\parallelgreeter\Server.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\serialization\Client.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\serialization\Person.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\serialization\PhoneNumber.java
+C:\Users\stefb\Documents\SOO\JUISTE_FINALE LABSESSIES CLONE\labsessies\Framework\src\main\java\serialization\Server.java

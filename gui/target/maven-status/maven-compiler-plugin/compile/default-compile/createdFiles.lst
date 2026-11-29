@@ -1,4 +1,7 @@
+widgets\RobotVacuumWidget.class
+widgets\WashingMachineWidget.class
+gui\LoginWindow.class
 module-info.class
-gui/LoginWindow$1.class
-gui/Main.class
-gui/LoginWindow.class
+gui\Main.class
+widgets\BatteryWidget.class
+gui\LoginWindow$1.class
