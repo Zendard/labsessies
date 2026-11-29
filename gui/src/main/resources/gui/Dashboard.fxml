@@ -3,9 +3,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<FlowPane alignment="TOP_CENTER" columnHalignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<FlowPane alignment="TOP_CENTER" columnHalignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="774.0" prefWidth="961.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <MenuBar prefHeight="27.0" prefWidth="600.0">
+      <MenuBar prefHeight="27.0" prefWidth="962.0">
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
@@ -24,9 +24,9 @@
           </Menu>
         </menus>
       </MenuBar>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+      <VBox alignment="CENTER" prefHeight="746.0" prefWidth="951.0">
          <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" />
+            <HBox fx:id="placeholder" alignment="CENTER" prefHeight="558.0" prefWidth="951.0" />
             <Label alignment="CENTER" contentDisplay="CENTER" text="STATUS MESSAGE" />
             <Button mnemonicParsing="false" text="Button" />
          </children>

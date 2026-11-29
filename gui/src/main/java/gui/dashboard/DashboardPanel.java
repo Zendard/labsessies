@@ -3,6 +3,9 @@ package gui.dashboard;
 import gui.MainWindow;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
+import widgets.BatteryWidget;
+import widgets.RobotVacuumWidget;
+import widgets.WashingMachineWidget;
 import widgets.WidgetPanel;
 
 import java.beans.PropertyChangeEvent;
@@ -18,6 +21,7 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         //FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
         // FXML-bestand inladen
+        loader.setController(DashboardControllerSimple.getController());
         loader.setLocation(MainWindow.class.getResource("Dashboard.fxml"));
         try {
             this.setContent(loader.load());
@@ -29,6 +33,9 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         this.setModel(DashboardModel.getDashboardModel());
         //de huidige klasse registreren als PropertyChangeListener bij model
         DashboardModel.getDashboardModel().setPropertyChangeListener(this);
+        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new BatteryWidget().createWidgetPanel().getContent());
+        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new RobotVacuumWidget().createWidgetPanel().getContent());
+        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new WashingMachineWidget().createWidgetPanel().getContent());
     }
     //getter- en setter-methode voor content
     /*
