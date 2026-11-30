@@ -1,3 +1,6 @@
+gui\grabber\Entity.class
+gui\grabber\Grabber.class
+gui\grabber\Inventory.class
 gui\LoginWindow.class
 module-info.class
 gui\Main.class
