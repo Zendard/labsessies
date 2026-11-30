@@ -5,7 +5,9 @@ module org.example.gui {
     requires java.desktop;
 
     opens gui to javafx.fxml;
-    opens widgets to javafx.fxml; // FXMLLoader moet @FXML-velden/methoden in widgets bereiken
+    opens gui.widgets to javafx.fxml;
     exports gui;
     opens gui.dashboard to javafx.fxml;
+
+    requires org.json;
 }

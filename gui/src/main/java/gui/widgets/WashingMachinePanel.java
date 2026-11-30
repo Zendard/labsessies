@@ -1,4 +1,4 @@
-package widgets;
+package gui.widgets;
 
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;
@@ -18,10 +18,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 /**
- * Widget die een wasmachine voorstelt. Laadt zijn eigen WashingMachineWidget.fxml;
+ * Widget die een wasmachine voorstelt. Laadt zijn eigen WashingMachine.fxml;
  * de root daarvan komt in getContent() terecht.
  */
-public class WashingMachineWidget extends WidgetPanel {
+public class WashingMachinePanel extends WidgetPanel {
 
     @FXML private Group drum;
     @FXML private Arc water;
@@ -34,8 +34,8 @@ public class WashingMachineWidget extends WidgetPanel {
     private RotateTransition spin;
 
     @Override
-    public WashingMachineWidget createWidgetPanel() {
-        FXMLLoader loader = new FXMLLoader(WashingMachineWidget.class.getResource("WashingMachineWidget.fxml"));
+    public WashingMachinePanel createWidgetPanel() {
+        FXMLLoader loader = new FXMLLoader(WashingMachinePanel.class.getResource("WashingMachine.fxml"));
         loader.setController(this);
         try {
             setContent(loader.load());

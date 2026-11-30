@@ -1,12 +1,13 @@
 package gui.dashboard;
 
 import gui.MainWindow;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
-import widgets.BatteryWidget;
-import widgets.RobotVacuumWidget;
-import widgets.WashingMachineWidget;
-import widgets.WidgetPanel;
+import gui.widgets.BatteryPanel;
+import gui.widgets.RobotVacuumPanel;
+import gui.widgets.WashingMachinePanel;
+import gui.widgets.WidgetPanel;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -31,11 +32,19 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         //controller en model koppelen
         this.setController(DashboardControllerSimple.getController());
         this.setModel(DashboardModel.getDashboardModel());
-        //de huidige klasse registreren als PropertyChangeListener bij model
-        DashboardModel.getDashboardModel().setPropertyChangeListener(this);
-        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new BatteryWidget().createWidgetPanel().getContent());
-        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new RobotVacuumWidget().createWidgetPanel().getContent());
-        DashboardControllerSimple.getController().getPlaceholder().getChildren().add(new WashingMachineWidget().createWidgetPanel().getContent());
+        //de placeholder widget laten luisteren naar de observerlijst
+        DashboardModel.getDashboardModel().getWidgets().addListener((ListChangeListener<WidgetPanel>) change -> {
+            while (change.next()) {
+                for (WidgetPanel widget : change.getAddedSubList()) {
+                    controller.getPlaceholder().getChildren().add(widget.getContent() );
+                }
+            }
+        });
+
+        //widgets toevoegen
+        DashboardModel.getDashboardModel().getWidgets().add(new BatteryPanel().createWidgetPanel());
+        DashboardModel.getDashboardModel().getWidgets().add(new RobotVacuumPanel().createWidgetPanel());
+        DashboardModel.getDashboardModel().getWidgets().add(new WashingMachinePanel().createWidgetPanel());
     }
     //getter- en setter-methode voor content
     /*

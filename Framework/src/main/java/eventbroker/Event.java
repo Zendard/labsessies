@@ -26,4 +26,5 @@ public class Event implements Serializable {
     public String toString() {
         return "ID" + id + "[" + type + "] : " + message;
     }
+    public String getPayload(){return message;}
 }

@@ -28,6 +28,13 @@ public class Main extends javafx.application.Application {
         VBox vBox = new VBox(dashboardPanel.getContent());
         PrimaryStage.setScene(new Scene(vBox));
         PrimaryStage.show();
+
+        var obj = new org.json.JSONObject();
+        obj.put("id", "washing-machine-1");
+        obj.put("power", 4.0);
+        String tekst = obj.toString();                         // maken
+        System.out.println(tekst);
+        System.out.println(new org.json.JSONObject(tekst).getString("id"));   // lezen
     }
 
     }

@@ -4,9 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import widgets.WidgetPanel;
-
-import java.beans.PropertyChangeListener;
+import gui.widgets.WidgetPanel;
 
 public class DashboardModel {
     //JavaFX Properties
@@ -32,5 +30,5 @@ public class DashboardModel {
         return widgets;
     }
 
-    public void setPropertyChangeListener(WidgetPanel pcl){widgets.add(pcl);}
+
 }

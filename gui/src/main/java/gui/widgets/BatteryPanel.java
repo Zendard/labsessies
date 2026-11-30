@@ -1,4 +1,4 @@
-package widgets;
+package gui.widgets;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,10 +11,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 /**
- * Widget die een batterij voorstelt. Laadt zijn eigen BatteryWidget.fxml;
+ * Widget die een batterij voorstelt. Laadt zijn eigen Battery.fxml;
  * de root daarvan komt in getContent() terecht.
  */
-public class BatteryWidget extends WidgetPanel {
+public class BatteryPanel extends WidgetPanel {
 
     private static final double MAX_FILL_WIDTH = 117.0; // binnenbreedte van de behuizing
 
@@ -26,8 +26,8 @@ public class BatteryWidget extends WidgetPanel {
     private int level = 80; // procent
 
     @Override
-    public BatteryWidget createWidgetPanel() {
-        FXMLLoader loader = new FXMLLoader(BatteryWidget.class.getResource("BatteryWidget.fxml"));
+    public BatteryPanel createWidgetPanel() {
+        FXMLLoader loader = new FXMLLoader(BatteryPanel.class.getResource("Battery.fxml"));
         loader.setController(this); // deze klasse is de controller -> @FXML-velden worden hier ingevuld
         try {
             setContent(loader.load());

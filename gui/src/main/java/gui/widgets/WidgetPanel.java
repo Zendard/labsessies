@@ -1,4 +1,4 @@
-package widgets;
+package gui.widgets;
 
 import javafx.scene.layout.Pane;
 

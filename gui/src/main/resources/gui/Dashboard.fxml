@@ -27,8 +27,8 @@
       <VBox alignment="CENTER" prefHeight="746.0" prefWidth="951.0">
          <children>
             <HBox fx:id="placeholder" alignment="CENTER" prefHeight="558.0" prefWidth="951.0" />
-            <Label alignment="CENTER" contentDisplay="CENTER" text="STATUS MESSAGE" />
-            <Button mnemonicParsing="false" text="Button" />
+            <Label fx:id="statusLabel" alignment="CENTER" contentDisplay="CENTER" text="STATUS MESSAGE" />
+            <Button mnemonicParsing="false" onAction="#handleUpdateStatus" text="Button" />
          </children>
       </VBox>
    </children>

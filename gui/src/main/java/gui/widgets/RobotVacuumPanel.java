@@ -1,4 +1,4 @@
-package widgets;
+package gui.widgets;
 
 import javafx.animation.Animation;
 import javafx.animation.Interpolator;
@@ -16,10 +16,10 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 /**
- * Widget die een robotstofzuiger voorstelt. Laadt zijn eigen RobotVacuumWidget.fxml;
+ * Widget die een robotstofzuiger voorstelt. Laadt zijn eigen RobotVacuum.fxml;
  * de root daarvan komt in getContent() terecht.
  */
-public class RobotVacuumWidget extends WidgetPanel {
+public class RobotVacuumPanel extends WidgetPanel {
 
     private static final double DRIVE_DISTANCE = 95.0; // hoe ver de robot naar rechts rijdt
 
@@ -34,8 +34,8 @@ public class RobotVacuumWidget extends WidgetPanel {
     private RotateTransition brushSpin;
 
     @Override
-    public RobotVacuumWidget createWidgetPanel() {
-        FXMLLoader loader = new FXMLLoader(RobotVacuumWidget.class.getResource("RobotVacuumWidget.fxml"));
+    public RobotVacuumPanel createWidgetPanel() {
+        FXMLLoader loader = new FXMLLoader(RobotVacuumPanel.class.getResource("RobotVacuum.fxml"));
         loader.setController(this);
         try {
             setContent(loader.load());
