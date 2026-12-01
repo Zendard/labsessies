@@ -21,7 +21,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
         this.id=id;
         this.deviceType=deviceType;
 
-        EventBroker.getEventBroker().addEventListener("device-action",this);
+        EventBroker.getEventBroker().addEventListener(this);
 
         this.runningThread=new Thread(this,id+deviceType);
         runningThread.setDaemon(true);

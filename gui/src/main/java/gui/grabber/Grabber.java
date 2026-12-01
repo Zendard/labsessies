@@ -51,12 +51,13 @@ public class Grabber implements EventListener {
     }
 
     //haalt de JSON uit het event en steekt dat event in de inventory (deze is een hashset dus dubbels kunnen niet)
-    private void analyseEvent(Event e) {
+    protected void analyseEvent(Event e) {
+        if(e.getType().equals("device-data")){
         JSONObject obj = new JSONObject(e.getPayload());
         String id = (String)obj.get("id");
         Entity entity = new Entity();
         entity.setId(id);
-        Inventory.getInstance().addEntity(entity);
+        Inventory.getInstance().addEntity(entity);}
     }
     //geeft de doos terug waar het event in zit zo kunnen anderen bindings maken op deze doos
     public ObjectProperty<Event> currentEventProperty(){
