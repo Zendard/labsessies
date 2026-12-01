@@ -4,8 +4,7 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 import eventbroker.EventPublisher;
-import gui.grabber.Entity;
-import javafx.collections.ObservableSet;
+
 import org.json.JSONObject;
 
 //Template-methode patroon
@@ -34,6 +33,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
         while(running) {
             JSONObject json = new JSONObject();
 
+            json.put("deviceType",this.deviceType);
             json.put("id", this.id);
             json.put("power", this.computePower());
             json.put("state", this.state);
@@ -42,7 +42,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
             String tekst = json.toString();
             this.publishEvent(new Event("device-data", tekst));
             try {
-                this.runningThread.sleep(1000);
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                System.out.println("Er is iets fout met " + this.id + this.deviceType);
                running=false;
@@ -61,12 +61,11 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
         JSONObject json = new JSONObject(e.getPayload());
 
         String  doel   = json.getString("targetId");
-        long    tijd   = json.getLong("timestamp");
         String action = json.getString("action");
         if(doel.equals(this.id)){
             switch (action){
-                case "start":this.state=true;
-                case "stoo":this.state=false;
+                case "start" -> this.state=true;
+                case "stop" -> this.state=false;
             }
         }
     }
@@ -80,7 +79,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
     public boolean isOn() {
         return state;
     }
-
+    protected void setState(boolean state){this.state=state;}
     @Override
     public void terminate() {
         running=false;
