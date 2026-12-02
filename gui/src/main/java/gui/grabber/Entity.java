@@ -3,7 +3,7 @@ package gui.grabber;
 import java.util.Objects;
 
 public class Entity {
-
+    private String deviceType;
     private String id;
 
     public String getId() {
@@ -31,5 +31,13 @@ public class Entity {
         return "Entity{" +
                 "id='" + id + '\'' +
                 '}';
+    }
+
+    public void setDeviceType(String deviceType) {
+        this.deviceType = deviceType;
+    }
+
+    public String getDeviceType() {
+        return deviceType;
     }
 }

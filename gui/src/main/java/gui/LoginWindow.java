@@ -1,5 +1,6 @@
 package gui;
 
+import eventbroker.EventBroker;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -15,6 +16,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import network.Network;
+
+import java.io.IOException;
 
 public class LoginWindow extends Scene {
     Stage primaryStage;
@@ -59,12 +63,20 @@ public class LoginWindow extends Scene {
                 portProperty.setValue("");
                setError("Please enter a number between 0 and 65535");
             }else{
-                primaryStage.setScene(new MainWindow(primaryStage,port));
+                try{
+                    Network network = new Network(port);
+                    EventBroker.getEventBroker().start();
+                    primaryStage.setScene(new MainWindow(primaryStage,network));
+                }catch(IOException e){
+                    System.out.println("Een probleem bij de verbinding! ");
+                    setError("Fout bij verbinding");
+                }
             }
         } catch (NumberFormatException e) {
             portProperty.setValue("");
             setError("Please enter a number!");
         }
+
     }
 
     void setError(String errorMessage){

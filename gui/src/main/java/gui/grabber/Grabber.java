@@ -55,8 +55,10 @@ public class Grabber implements EventListener {
         if(e.getType().equals("device-data")){
         JSONObject obj = new JSONObject(e.getPayload());
         String id = (String)obj.get("id");
+        String deviceType = (String)obj.get("deviceType");
         Entity entity = new Entity();
         entity.setId(id);
+        entity.setDeviceType(deviceType);
         Inventory.getInstance().addEntity(entity);}
     }
     //geeft de doos terug waar het event in zit zo kunnen anderen bindings maken op deze doos

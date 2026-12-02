@@ -8,7 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class Main extends javafx.application.Application {
-     /* test voor loginwindow
+     //test voor loginwindow
     @Override
         public void start(Stage primaryStage) {
             var loginWindow = new LoginWindow(primaryStage);
@@ -16,11 +16,11 @@ public class Main extends javafx.application.Application {
             primaryStage.setScene(loginWindow);
             primaryStage.show();
         }
-        */
+
         public static void main(String[] args) {
             launch(args);
         }
-
+    /*
     @Override
     public void start(Stage PrimaryStage){
         DashboardPanel dashboardPanel = new DashboardPanel();
@@ -36,5 +36,5 @@ public class Main extends javafx.application.Application {
         System.out.println(tekst);
         System.out.println(new org.json.JSONObject(tekst).getString("id"));   // lezen
     }
-
+*/
     }
