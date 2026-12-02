@@ -58,18 +58,17 @@ public class LoginWindow extends Scene {
 
     void submitHandler(){
         try {
-            int port = Integer.parseInt(portProperty.getValue());
-            if (port<0 || port>65535){
+            int port = Integer.parseInt(portProperty.getValue().trim());
+            if (port<1024 || port>65535){
                 portProperty.setValue("");
-               setError("Please enter a number between 0 and 65535");
+               setError("Please enter a number between 1024 and 65535");
             }else{
                 try{
                     Network network = new Network(port);
                     EventBroker.getEventBroker().start();
                     primaryStage.setScene(new MainWindow(primaryStage,network));
                 }catch(IOException e){
-                    System.out.println("Een probleem bij de verbinding! ");
-                    setError("Fout bij verbinding");
+                    setError("Fout bij verbinding, poort al bezet?");
                 }
             }
         } catch (NumberFormatException e) {
@@ -80,7 +79,6 @@ public class LoginWindow extends Scene {
     }
 
     void setError(String errorMessage){
-        System.out.println(errorMessage);
         error.setText(errorMessage);
     }
 }

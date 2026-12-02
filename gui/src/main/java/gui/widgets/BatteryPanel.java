@@ -1,34 +1,53 @@
 package gui.widgets;
 
+import eventbroker.Event;
+import gui.grabber.Smartmeter;
+import javafx.animation.Animation;
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
 /**
- * Widget die een batterij voorstelt. Laadt zijn eigen Battery.fxml;
- * de root daarvan komt in getContent() terecht.
+ * Widget die een thuisbatterij voorstelt (producer).
+ * Aan = ontladen: levert stroom aan het huis. De vulling toont het geleverde vermogen.
  */
 public class BatteryPanel extends WidgetPanel {
 
     private static final double MAX_FILL_WIDTH = 117.0; // binnenbreedte van de behuizing
+    private static final double MAX_POWER = 2000.0;
 
     @FXML private Rectangle fillRect;
     @FXML private Polygon bolt;
-    @FXML private Label percentageLabel;
+    @FXML private Label idLabel;
+    @FXML private Label powerLabel;
     @FXML private Label statusLabel;
+    @FXML private Button startButton;
+    @FXML private Button stopButton;
 
-    private int level = 80; // procent
+    private FadeTransition boltBlink;
+
+    private final String id;
+    private final Smartmeter smartmeter;
+
+    public BatteryPanel(String id, Smartmeter smartmeter) {
+        this.id = id;
+        this.smartmeter = smartmeter;
+    }
 
     @Override
     public BatteryPanel createWidgetPanel() {
         FXMLLoader loader = new FXMLLoader(BatteryPanel.class.getResource("Battery.fxml"));
-        loader.setController(this); // deze klasse is de controller -> @FXML-velden worden hier ingevuld
+        loader.setController(this);
         try {
             setContent(loader.load());
         } catch (IOException e) {
@@ -37,41 +56,55 @@ public class BatteryPanel extends WidgetPanel {
         return this;
     }
 
-    // Wordt automatisch door FXMLLoader opgeroepen nadat de @FXML-velden ingevuld zijn
     @FXML
     private void initialize() {
-        updateView();
+        boltBlink = new FadeTransition(Duration.seconds(0.8), bolt);
+        boltBlink.setFromValue(1.0);
+        boltBlink.setToValue(0.3);
+        boltBlink.setAutoReverse(true);
+        boltBlink.setCycleCount(Animation.INDEFINITE);
+
+        idLabel.setText("id: " + id);
+
+        smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
 
-    @FXML
-    private void charge() {
-        level = Math.min(100, level + 10);
-        statusLabel.setText(level == 100 ? "Full" : "Charging");
-        bolt.setVisible(level < 100);
-        updateView();
-    }
-
-    @FXML
-    private void discharge() {
-        level = Math.max(0, level - 10);
-        statusLabel.setText(level == 0 ? "Empty" : "Discharging");
-        bolt.setVisible(false);
-        updateView();
-    }
-
-    private void updateView() {
-        fillRect.setWidth(MAX_FILL_WIDTH * level / 100.0);
-        if (level > 50) {
-            fillRect.setFill(Color.LIMEGREEN);
-        } else if (level > 20) {
-            fillRect.setFill(Color.ORANGE);
-        } else {
-            fillRect.setFill(Color.RED);
+    private void verwerk(Event event) {
+        if (event == null || !event.getType().equals("device-data")) {
+            return;
         }
-        percentageLabel.setText(level + " %");
+        JSONObject json = new JSONObject(event.getPayload());
+        if (!json.getString("id").equals(id)) {
+            return;
+        }
+        showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    public int getLevel() {
-        return level;
+    public void showData(boolean on, double power) {
+        powerLabel.setText(String.format("%.0f W", power));
+        fillRect.setWidth(MAX_FILL_WIDTH * Math.max(0, Math.min(1, power / MAX_POWER)));
+        startButton.setDisable(on);
+        stopButton.setDisable(!on);
+
+        if (on) {
+            statusLabel.setText("Discharging");
+            fillRect.setFill(Color.LIMEGREEN);
+            bolt.setVisible(true);
+            boltBlink.play();
+        } else {
+            statusLabel.setText("Idle");
+            bolt.setVisible(false);
+            boltBlink.stop();
+        }
+    }
+
+    @FXML
+    private void start() {
+        smartmeter.sendAction(id, "start");
+    }
+
+    @FXML
+    private void stop() {
+        smartmeter.sendAction(id, "stop");
     }
 }

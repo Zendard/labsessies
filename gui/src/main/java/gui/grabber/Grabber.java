@@ -46,7 +46,6 @@ public class Grabber implements EventListener {
     }
     //stuurt de handle van het evnet naar de javaFX thread
     public void handleEvent(Event e){
-        System.out.println("GRABBER through call of handleEvent: " + e.getType() + " " + e.getPayload() + "");
         Platform.runLater(() -> {analyseEvent(e); setCurrentEvent(e);});
     }
 

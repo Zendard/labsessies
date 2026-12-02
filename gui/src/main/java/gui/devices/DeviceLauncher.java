@@ -49,6 +49,8 @@ public class DeviceLauncher {
             Device device = switch (type) {
                 case "SolarPanels" -> new SolarPanels(id);
                 case "WashingMachine" -> new WashingMachine(id);
+                case "Battery" -> new Battery(id);
+                case "RobotVacuum" -> new RobotVacuum(id);
                 default -> throw new IllegalArgumentException("Onbekend type " + type);
             };
             device.startDevice();

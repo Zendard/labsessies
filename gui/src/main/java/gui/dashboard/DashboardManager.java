@@ -3,6 +3,8 @@ package gui.dashboard;
 import gui.grabber.Entity;
 import gui.grabber.Inventory;
 import gui.grabber.Smartmeter;
+import gui.widgets.BatteryPanel;
+import gui.widgets.RobotVacuumPanel;
 import gui.widgets.SolarPanelsPanel;
 import gui.widgets.WashingMachinePanel;
 import gui.widgets.WidgetPanel;
@@ -37,6 +39,8 @@ public class DashboardManager {
         WidgetPanel widget = switch (entity.getDeviceType()) {
             case "SolarPanels" -> new SolarPanelsPanel(entity.getId(), smartmeter);
             case "WashingMachine" -> new WashingMachinePanel(entity.getId(), smartmeter);
+            case "Battery" -> new BatteryPanel(entity.getId(), smartmeter);
+            case "RobotVacuum" -> new RobotVacuumPanel(entity.getId(), smartmeter);
             default -> null; // onbekend toestel: geen widget
         };
         if (widget == null) {

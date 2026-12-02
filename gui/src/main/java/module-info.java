@@ -11,4 +11,6 @@ module org.example.gui {
 
     requires org.json;
     opens gui.logger to javafx.fxml;
+    exports main;
+    opens main to javafx.fxml;
 }

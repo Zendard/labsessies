@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<!-- Geen fx:controller: RobotVacuumWidget zet zichzelf als controller (loader.setController(this)) -->
+<!-- Geen fx:controller: RobotVacuumPanel zet zichzelf als controller (loader.setController(this)) -->
 <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="8.0"
       style="-fx-border-color: gray; -fx-border-radius: 6; -fx-background-color: white; -fx-background-radius: 6;"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
@@ -15,6 +15,7 @@
    </padding>
    <children>
       <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Robot vacuum"/>
+      <Label fx:id="idLabel" style="-fx-text-fill: #777777;" text="id: -"/>
 
       <!-- Tekening: vloer met laadstation links en de robot -->
       <Pane maxWidth="-Infinity" prefHeight="100.0" prefWidth="180.0">
@@ -47,13 +48,12 @@
          </children>
       </Pane>
 
-      <Label fx:id="statusLabel" text="Docked"/>
-      <Label fx:id="roomsLabel" text="Rooms cleaned: 0"/>
+      <Label fx:id="powerLabel" text="0 W"/>
+      <Label fx:id="statusLabel" text="Waiting for data…"/>
       <HBox alignment="CENTER" spacing="8.0">
          <children>
-            <Button onAction="#clean" text="Clean"/>
-            <Button onAction="#pause" text="Pause"/>
-            <Button onAction="#dock" text="Dock"/>
+            <Button fx:id="startButton" onAction="#start" text="Start"/>
+            <Button fx:id="stopButton" onAction="#stop" text="Stop"/>
          </children>
       </HBox>
    </children>

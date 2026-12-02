@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<!-- Geen fx:controller: BatteryWidget zet zichzelf als controller (loader.setController(this)) -->
+<!-- Geen fx:controller: BatteryPanel zet zichzelf als controller (loader.setController(this)) -->
 <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="8.0"
       style="-fx-border-color: gray; -fx-border-radius: 6; -fx-background-color: white; -fx-background-radius: 6;"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
@@ -14,6 +14,7 @@
    </padding>
    <children>
       <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Battery"/>
+      <Label fx:id="idLabel" style="-fx-text-fill: #777777;" text="id: -"/>
 
       <!-- Tekening van de batterij -->
       <Pane maxWidth="-Infinity" prefHeight="60.0" prefWidth="140.0">
@@ -25,19 +26,19 @@
             <Rectangle arcHeight="4.0" arcWidth="4.0" fill="#333333" height="22.0" width="9.0" x="129.0" y="19.0"/>
             <!-- lading: breedte en kleur worden in Java aangepast -->
             <Rectangle fx:id="fillRect" arcHeight="6.0" arcWidth="6.0" fill="LIMEGREEN" height="46.0"
-                       width="93.6" x="7.0" y="7.0"/>
-            <!-- bliksem, enkel zichtbaar tijdens opladen -->
+                       width="0.0" x="7.0" y="7.0"/>
+            <!-- bliksem, enkel zichtbaar tijdens ontladen (stroom leveren) -->
             <Polygon fx:id="bolt" fill="GOLD" stroke="#333333" visible="false"
                      points="70.0, 10.0, 55.0, 32.0, 66.0, 32.0, 60.0, 50.0, 78.0, 26.0, 67.0, 26.0"/>
          </children>
       </Pane>
 
-      <Label fx:id="percentageLabel" text="80 %"/>
-      <Label fx:id="statusLabel" text="Idle"/>
+      <Label fx:id="powerLabel" text="0 W"/>
+      <Label fx:id="statusLabel" text="Waiting for data…"/>
       <HBox alignment="CENTER" spacing="8.0">
          <children>
-            <Button onAction="#charge" text="Charge"/>
-            <Button onAction="#discharge" text="Use"/>
+            <Button fx:id="startButton" onAction="#start" text="Start"/>
+            <Button fx:id="stopButton" onAction="#stop" text="Stop"/>
          </children>
       </HBox>
    </children>

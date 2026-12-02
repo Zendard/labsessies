@@ -68,6 +68,6 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
 
     @Override
     public void propertyChange(PropertyChangeEvent propertyChangeEvent) {
-        System.out.println("CHANGE VIEW!!!!");
+
     }
 }
