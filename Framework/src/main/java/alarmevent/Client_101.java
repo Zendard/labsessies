@@ -23,7 +23,7 @@ public class Client_101 {
             throw new RuntimeException(e);
         }
         System.out.println("Laatste bericht versturen");
-        callCenter101.incomingCall("assault","Veldstraat (client101)");
+        callCenter101.incomingCall("assault","Veldstraat# (client101)");
 
 
     }

@@ -12,7 +12,7 @@ import java.util.List;
 // listens for incoming connections
 public class ConnectionListener extends Thread{
     private final Network network;
-    private boolean flag=true;
+    private  volatile boolean flag=true;
     private final ServerSocket serverSocket;
 
     public ConnectionListener(Network network, int serverPort) throws IOException {
@@ -28,14 +28,13 @@ public class ConnectionListener extends Thread{
                 Socket socket = serverSocket.accept();
                 System.out.println("Accepted client");
                 network.connect(socket);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            } catch (IOException _) {}
         }
     }
 
     public void terminate(){
         flag=false;
-        network.terminate();
+        try{
+        serverSocket.close();} catch (IOException _) {}
     }
 }

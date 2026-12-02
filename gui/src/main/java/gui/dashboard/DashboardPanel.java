@@ -41,11 +41,12 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
             }
         });
 
-        //widgets toevoegen
+        /*
         DashboardModel.getDashboardModel().getWidgets().add(new BatteryPanel().createWidgetPanel());
         DashboardModel.getDashboardModel().getWidgets().add(new RobotVacuumPanel().createWidgetPanel());
-        // test-widget weg: WashingMachinePanel heeft nu (id, smartmeter) nodig -> komt via DashboardManager (stap 4)
-        // DashboardModel.getDashboardModel().getWidgets().add(new WashingMachinePanel().createWidgetPanel());
+         test-widget weg: WashingMachinePanel heeft nu (id, smartmeter) nodig -> komt via DashboardManager (stap 4)
+         DashboardModel.getDashboardModel().getWidgets().add(new WashingMachinePanel().createWidgetPanel());
+         */
     }
     //getter- en setter-methode voor content
     /*

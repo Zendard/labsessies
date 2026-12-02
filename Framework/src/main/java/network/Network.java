@@ -4,18 +4,17 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 import eventbroker.EventPublisher;
-
 import java.io.IOException;
-import java.net.ConnectException;
 import java.net.InetAddress;
-import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Network extends EventPublisher implements EventListener {
-    private final List<Connection> connections=new ArrayList<>();
+    private final List<Connection> connections = new CopyOnWriteArrayList<>();
+    /*gewone array niet threadsfe, geeft problemen bij hetoverlopen, als iemand een listener toevoegd en we ondertussen bezig
+    zijn met handleEvent hebben we nietideaal gedrag, gebruik van CopyOnWriteArrayList vehinderd dat
+    -> waarom niet synchronized? dit zou minder resources vragen... */
     private ConnectionListener connectionListener = null;
 
     // Server
@@ -56,12 +55,14 @@ public class Network extends EventPublisher implements EventListener {
 
     @Override
     public void handleEvent(Event e) {
-        try {
             for(Connection connection:connections) {
-                connection.send(e);
-            }
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+                try{
+                connection.send(e);}
+            catch (IOException ex) {
+            System.out.println("een verbinding is weg...");
+            connection.close();
+            connections.remove(connection);
+        }
         }
     }
 

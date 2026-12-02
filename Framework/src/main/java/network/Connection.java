@@ -23,7 +23,7 @@ public class Connection {
 
     public Connection(Socket socket) throws IOException {
         super();
-        this.socket=socket;
+        this.socket = socket;
         writer = new ObjectOutputStream(socket.getOutputStream());
         writer.flush();
         reader = new ObjectInputStream(socket.getInputStream());
@@ -34,12 +34,12 @@ public class Connection {
         writer.writeObject(e);
     }
 
-    public void receive(Network network){
-        ReceiverThread receiverThread = new ReceiverThread(network,reader);
+    public void receive(Network network) {
+        ReceiverThread receiverThread = new ReceiverThread(network, reader);
         receiverThread.start();
     }
 
-    public void close(){
+    public void close() {
         try {
             socket.close();
         } catch (IOException e) {
@@ -48,24 +48,29 @@ public class Connection {
     }
 }
 
-class ReceiverThread extends Thread{
+class ReceiverThread extends Thread {
     private final Network network;
     private final ObjectInputStream reader;
 
-    protected ReceiverThread(Network network,ObjectInputStream reader){
-        this.network=network;
-        this.reader=reader;
+    protected ReceiverThread(Network network, ObjectInputStream reader) {
+        this.network = network;
+        this.reader = reader;
     }
 
     @Override
     public void run() {
-        Event e = null;
         try {
-            e = (Event) reader.readObject();
-        } catch (IOException | ClassNotFoundException ex) {
-            throw new RuntimeException(ex);
-        }
+            while (true) {
 
-        network.publishEvent(e);
+                Event e = null;
+                e = (Event) reader.readObject();
+
+                network.publishEvent(e);
+            }
+        } catch (IOException e) {
+            System.out.println("Verbinding verbroken.");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
