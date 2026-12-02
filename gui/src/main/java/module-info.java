@@ -10,4 +10,5 @@ module org.example.gui {
     opens gui.dashboard to javafx.fxml;
 
     requires org.json;
+    opens gui.logger to javafx.fxml;
 }
