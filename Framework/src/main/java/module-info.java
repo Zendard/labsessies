@@ -1,6 +1,5 @@
 module Framework {
-    requires java.rmi;
+    exports network;
     exports event;
     exports eventbroker;
-    exports network;
 }

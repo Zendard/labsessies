@@ -19,6 +19,11 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
     private AnchorPane content;
 
     public void createDashboardPanel() {
+        //controller en model koppelen
+        this.setController(DashboardControllerSimple.getController());
+        this.setModel(DashboardModel.getDashboardModel());
+        this.getController().setDashboardModel(this.getModel());
+
         //FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
         // FXML-bestand inladen
@@ -29,35 +34,8 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        //controller en model koppelen
-        this.setController(DashboardControllerSimple.getController());
-        this.setModel(DashboardModel.getDashboardModel());
-        //de placeholder widget laten luisteren naar de observerlijst
-        DashboardModel.getDashboardModel().getWidgets().addListener((ListChangeListener<WidgetPanel>) change -> {
-            while (change.next()) {
-                for (WidgetPanel widget : change.getAddedSubList()) {
-                    controller.getPlaceholder().getChildren().add(widget.getContent() );
-                }
-            }
-        });
-
-        /*
-        DashboardModel.getDashboardModel().getWidgets().add(new BatteryPanel().createWidgetPanel());
-        DashboardModel.getDashboardModel().getWidgets().add(new RobotVacuumPanel().createWidgetPanel());
-         test-widget weg: WashingMachinePanel heeft nu (id, smartmeter) nodig -> komt via DashboardManager (stap 4)
-         DashboardModel.getDashboardModel().getWidgets().add(new WashingMachinePanel().createWidgetPanel());
-         */
-    }
-    //getter- en setter-methode voor content
-    /*
-    public void setContent(AnchorPane content) {
-        this.content = content;
     }
 
-    public AnchorPane getContent() {
-        return content;
-    }
-    */
     //getter- en setter controller
     public void setController(DashboardControllerSimple controller){this.controller=controller;}
     public DashboardControllerSimple getController(){return this.controller;}

@@ -2,6 +2,7 @@ package gui;
 
 
 import eventbroker.EventBroker;
+import gui.dashboard.DashboardControllerSimple;
 import gui.dashboard.DashboardManager;
 import gui.dashboard.DashboardPanel;
 import gui.grabber.Smartmeter;
@@ -18,9 +19,9 @@ public class MainWindow extends Scene {
     Stage primaryStage;
     private final Smartmeter smartmeter;
     private final Network network;
-    public MainWindow(Stage primaryStage,Network network) {
 
-            primaryStage.setMaximized(true);
+    public MainWindow(Stage primaryStage, Network network) {
+        primaryStage.setMaximized(true);
         primaryStage.setOnCloseRequest(event -> {
             try {
                 EventBroker.getEventBroker().stop();
@@ -28,36 +29,22 @@ public class MainWindow extends Scene {
                 throw new RuntimeException(e);
             }
         });
-            var root = new BorderPane();
-            super(root, 200, 150);
-            this.smartmeter = new Smartmeter();
-            this.smartmeter.startSmartmeter();
-            try {
-                LogManager logManager = new LogManager(this.smartmeter);
-                DashboardPanel dashboard = new DashboardPanel();
-                dashboard.createDashboardPanel();
-                new DashboardManager(this.smartmeter);
-            /*kan want referentie blijft in de lambda
-Inventory.instance (static = wortel)
-   └─▶ ObservableSet detectedEntities
-          └─▶ lijst met listeners
-                 └─▶ jouw lambda
-                        └─▶ this (de DashboardManager)  ← hij gebruikt voegWidgetToe en smartmeter
-            */
-                root.setCenter(dashboard.getContent());
-                root.setBottom(logManager.getView());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        var dashboard = new DashboardPanel();
+        var smartmeter = new Smartmeter();
+        DashboardControllerSimple.getController().setSmartmeter(smartmeter);
+        new DashboardManager(smartmeter);
 
+        dashboard.createDashboardPanel();
 
-            this.primaryStage = primaryStage;
-            this.setFill(Color.LIGHTGRAY);
+        super(dashboard.getContent(), 200, 150);
 
-
-            this.network = network;
-            }
-        }
+        this.setFill(Color.LIGHTGRAY);
+        this.primaryStage = primaryStage;
+        this.network = network;
+        this.smartmeter=smartmeter;
+        this.smartmeter.startSmartmeter();
+    }
+}
 
 
 

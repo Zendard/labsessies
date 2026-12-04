@@ -15,16 +15,13 @@ public class Client_102 {
         EventBroker.getEventBroker().start();
         EmergencyCallCenter callCenter112 = new EmergencyCallCenter("122");
 
-
-
-
-        callCenter112.incomingCall("fire","Zwijnaardse Steenweg (client102)");
-
-        try{
-            Thread.sleep(5000);} catch (InterruptedException e) {
+        /*try{
+        Thread.sleep(5000);} catch (InterruptedException e) {
             throw new RuntimeException(e);
-        }
+        }*/
 
-        callCenter112.incomingCall("firel","Overpoortstraat (client102)");
+
+        callCenter112.incomingCall("fire","Zwijnaardse Steenweg");
+        callCenter112.incomingCall("assault","Overpoortstraat");
     }
 }
