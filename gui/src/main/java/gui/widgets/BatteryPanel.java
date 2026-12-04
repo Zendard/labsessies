@@ -21,7 +21,7 @@ import java.io.UncheckedIOException;
  * Widget die een thuisbatterij voorstelt (producer).
  * Aan = ontladen: levert stroom aan het huis. De vulling toont het geleverde vermogen.
  */
-public class BatteryPanel extends WidgetPanel {
+public class BatteryPanel extends DevicePanel {
 
     private static final double MAX_FILL_WIDTH = 117.0; // binnenbreedte van de behuizing
     private static final double MAX_POWER = 2000.0;
@@ -36,12 +36,8 @@ public class BatteryPanel extends WidgetPanel {
 
     private FadeTransition boltBlink;
 
-    private final String id;
-    private final Smartmeter smartmeter;
-
     public BatteryPanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id, smartmeter);
     }
 
     @Override

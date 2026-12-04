@@ -19,7 +19,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-public class RobotVacuumPanel extends WidgetPanel {
+public class RobotVacuumPanel extends DevicePanel {
 
     private static final double DRIVE_DISTANCE = 95.0;
 
@@ -35,12 +35,9 @@ public class RobotVacuumPanel extends WidgetPanel {
     private TranslateTransition drive;
     private RotateTransition brushSpin;
 
-    private final String id;
-    private final Smartmeter smartmeter;
     //constructor met id en smartmeter, worden pas bij initialize gekopelt om nullpointerexceptions te voorkomen
     public RobotVacuumPanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id,smartmeter);
     }
     //we creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
     @Override

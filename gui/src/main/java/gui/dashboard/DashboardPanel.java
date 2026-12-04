@@ -1,15 +1,11 @@
 package gui.dashboard;
 
 import gui.MainWindow;
-import gui.grabber.Grabber;
 import gui.grabber.Smartmeter;
-import javafx.collections.ListChangeListener;
+import gui.widgets.WidgetPanel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
-import gui.widgets.BatteryPanel;
-import gui.widgets.RobotVacuumPanel;
-import gui.widgets.WashingMachinePanel;
-import gui.widgets.WidgetPanel;
+import gui.widgets.DevicePanel;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;

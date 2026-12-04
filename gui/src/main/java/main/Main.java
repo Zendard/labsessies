@@ -1,6 +1,7 @@
 package main;
 
 import gui.LoginWindow;
+import gui.devices.WashingMachine;
 import javafx.stage.Stage;
 
 public class Main extends javafx.application.Application {
@@ -14,6 +15,8 @@ public class Main extends javafx.application.Application {
         }
 
         public static void main(String[] args) {
+            var WM=new WashingMachine("WM-0");
+            WM.startDevice();
             launch(args);
         }
 

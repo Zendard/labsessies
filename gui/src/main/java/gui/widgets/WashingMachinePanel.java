@@ -26,7 +26,7 @@ import java.io.UncheckedIOException;
  * Enkel VIEW: toont wat het toestel meldt via device-data (single source of truth).
  * De knoppen sturen enkel een verzoek (device-action) via de Smartmeter.
  */
-public class WashingMachinePanel extends WidgetPanel {
+public class WashingMachinePanel extends DevicePanel {
     @FXML private Group drum;
     @FXML private Arc water;
     @FXML private Circle ledLight;
@@ -38,12 +38,8 @@ public class WashingMachinePanel extends WidgetPanel {
 
     private RotateTransition spin;
 
-    private final String id;
-    private final Smartmeter smartmeter;
-
     public WashingMachinePanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id,smartmeter);
     }
 
     @Override
@@ -74,13 +70,11 @@ public class WashingMachinePanel extends WidgetPanel {
 
     /** Enkel device-data van MIJN toestel gebruiken; al de rest negeren. */
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        if (event == null || !event.getType().equals("device-data")) return;
+
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+        if (!json.getString("id").equals(id)) return;
+
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 

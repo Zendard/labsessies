@@ -4,6 +4,7 @@ import javafx.scene.layout.Pane;
 
 public class WidgetPanel {
     Pane content = null;
+
     public WidgetPanel createWidgetPanel() {
         return null;
     }

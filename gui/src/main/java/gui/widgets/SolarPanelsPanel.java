@@ -30,7 +30,7 @@ import java.io.UncheckedIOException;
  * Deze klasse is enkel VIEW: ze tekent wat je haar vertelt via showData(...).
  * Ze beslist zelf niets over aan/uit; dat komt uit de device-data van het toestel.
  */
-public class SolarPanelsPanel extends WidgetPanel {
+public class SolarPanelsPanel extends DevicePanel {
     /** Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk. */
     private static final double MAX_POWER = 7500.0;
 
@@ -54,16 +54,13 @@ public class SolarPanelsPanel extends WidgetPanel {
     private RotateTransition sunSpin;
     private FadeTransition glareBlink;
 
-    private final String id;
-    private final Smartmeter smartmeter;
 
     /**
      * Optie B: de widget krijgt zijn toestel-id en de Smartmeter mee.
      * Daarna createWidgetPanel() oproepen om de FXML te laden.
      */
     public SolarPanelsPanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id,smartmeter);
     }
 
     @Override

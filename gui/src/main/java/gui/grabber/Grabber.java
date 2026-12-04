@@ -54,7 +54,7 @@ public class Grabber implements EventListener {
         if(e.getType().equals("device-data")){
         JSONObject obj = new JSONObject(e.getPayload());
         String id = (String)obj.get("id");
-        String deviceType = (String)obj.get("deviceType");
+        String deviceType = (String)obj.get("device-type");
         Entity entity = new Entity();
         entity.setId(id);
         entity.setDeviceType(deviceType);

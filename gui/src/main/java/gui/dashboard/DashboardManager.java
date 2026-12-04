@@ -7,7 +7,7 @@ import gui.widgets.BatteryPanel;
 import gui.widgets.RobotVacuumPanel;
 import gui.widgets.SolarPanelsPanel;
 import gui.widgets.WashingMachinePanel;
-import gui.widgets.WidgetPanel;
+import gui.widgets.DevicePanel;
 import javafx.collections.SetChangeListener;
 
 /*
@@ -36,7 +36,7 @@ public class DashboardManager {
 
     //Kiest de widget op basis van deviceType, laadt de FXML en zet hem in het model.
     private void voegWidgetToe(Entity entity) {
-        WidgetPanel widget = switch (entity.getDeviceType()) {
+        DevicePanel widget = switch (entity.getDeviceType()) {
             case "SolarPanels" -> new SolarPanelsPanel(entity.getId(), smartmeter);
             case "WashingMachine" -> new WashingMachinePanel(entity.getId(), smartmeter);
             case "Battery" -> new BatteryPanel(entity.getId(), smartmeter);

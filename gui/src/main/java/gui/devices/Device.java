@@ -33,7 +33,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
         while(running) {
             JSONObject json = new JSONObject();
 
-            json.put("deviceType",this.deviceType);
+            json.put("device-type",this.deviceType);
             json.put("id", this.id);
             json.put("power", this.computePower());
             json.put("state", this.state);

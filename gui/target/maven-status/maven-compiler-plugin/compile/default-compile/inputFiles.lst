@@ -16,6 +16,7 @@
 /home/zendard/repos/labsessies/gui/src/main/java/gui/logger/LogManager.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/logger/LogModel.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/widgets/BatteryPanel.java
+/home/zendard/repos/labsessies/gui/src/main/java/gui/widgets/DevicePanel.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/widgets/RobotVacuumPanel.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/widgets/SolarPanelsPanel.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/widgets/WashingMachinePanel.java
