@@ -1,14 +1,16 @@
 package gui.dashboard;
 
 
+import gui.grabber.Grabber;
 import gui.grabber.Smartmeter;
 import gui.logger.LogManager;
-import gui.widgets.WidgetPanel;
+import gui.widgets.*;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -19,7 +21,8 @@ public class DashboardControllerSimple{
 
     private final static DashboardControllerSimple controller=new DashboardControllerSimple();
     private DashboardModel dashboardModel;
-    private Smartmeter smartmeter;
+    private Smartmeter grabber;
+    private int id=0;
 
     @FXML
     private LineChart<Integer,Integer> chart;
@@ -40,26 +43,54 @@ public class DashboardControllerSimple{
         this.dashboardModel=model;
     }
 
-    public void setSmartmeter(Smartmeter smartmeter) {
-        this.smartmeter= smartmeter;
+    public void setGrabber(Smartmeter grabber) {
+        this.grabber= grabber;
     }
     @FXML
     public void initialize(){
-        //statusLabel.
         statusLabel.textProperty().bind(dashboardModel.statusMessageProperty());
         DashboardModel.getDashboardModel().getWidgets().addListener((ListChangeListener<WidgetPanel>) change -> {
             while (change.next()) {
                 for (WidgetPanel widget : change.getAddedSubList()) {
-                    widgets.add(widget.getContent(), 0, 0);
+                    widgets.add(widget.getContent(), id%4, id/4);
                 }
             }
         });
 
         try {
-            var logManager = new LogManager(this.smartmeter);
+            var logManager = new LogManager(this.grabber);
             logs.getChildren().add(logManager.getView());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    private void handleAddBattery(){
+        dashboardModel.setStatusMessage("Added Battery");
+        var battery = new BatteryPanel("B "+id++,grabber);
+        battery.createWidgetPanel();
+       dashboardModel.getWidgets().add(battery) ;
+    }
+    @FXML
+    private void handleAddRobotVacuum(){
+        dashboardModel.setStatusMessage("Added Robot vacuum");
+        var panel= new RobotVacuumPanel("RV "+id++,grabber);
+        panel.createWidgetPanel();
+        dashboardModel.getWidgets().add(panel) ;
+    }
+    @FXML
+    private void handleAddSolarPanel(){
+        dashboardModel.setStatusMessage("Added Solar panel");
+        var panel= new SolarPanelsPanel("SP "+id++,grabber);
+        panel.createWidgetPanel();
+        dashboardModel.getWidgets().add(panel) ;
+    }
+    @FXML
+    private void handleAddWashingMachine(){
+        dashboardModel.setStatusMessage("Added Washing Machine");
+        var panel= new WashingMachinePanel("WM "+id++,grabber);
+        panel.createWidgetPanel();
+        dashboardModel.getWidgets().add(panel) ;
     }
 }

@@ -1,6 +1,8 @@
 package gui.dashboard;
 
 import gui.MainWindow;
+import gui.grabber.Grabber;
+import gui.grabber.Smartmeter;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
@@ -18,11 +20,12 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
     private DashboardModel model;
     private AnchorPane content;
 
-    public void createDashboardPanel() {
+    public void createDashboardPanel(Smartmeter grabber) {
         //controller en model koppelen
         this.setController(DashboardControllerSimple.getController());
         this.setModel(DashboardModel.getDashboardModel());
         this.getController().setDashboardModel(this.getModel());
+        this.getController().setGrabber(grabber);
 
         //FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
@@ -34,6 +37,7 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        this.getController().initialize();
     }
 
     //getter- en setter controller

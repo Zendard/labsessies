@@ -4,6 +4,7 @@ package gui;
 import eventbroker.EventBroker;
 import gui.dashboard.DashboardControllerSimple;
 import gui.dashboard.DashboardManager;
+import gui.dashboard.DashboardModel;
 import gui.dashboard.DashboardPanel;
 import gui.grabber.Smartmeter;
 import gui.logger.LogManager;
@@ -31,10 +32,9 @@ public class MainWindow extends Scene {
         });
         var dashboard = new DashboardPanel();
         var smartmeter = new Smartmeter();
-        DashboardControllerSimple.getController().setSmartmeter(smartmeter);
+        dashboard.createDashboardPanel(smartmeter);
         new DashboardManager(smartmeter);
 
-        dashboard.createDashboardPanel();
 
         super(dashboard.getContent(), 200, 150);
 

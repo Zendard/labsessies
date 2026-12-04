@@ -20,9 +20,12 @@
    <children>
       <MenuBar prefHeight="27.0" prefWidth="962.0">
         <menus>
-          <Menu mnemonicParsing="false" text="Widgets">
+          <Menu mnemonicParsing="false" text="Devices">
             <items>
-              <MenuItem mnemonicParsing="false" text="Add" />
+              <MenuItem mnemonicParsing="false" onAction="#handleAddBattery" text="Add Battery" />
+                  <MenuItem mnemonicParsing="false" onAction="#handleAddRobotVacuum" text="Add Robot Vacuum" />
+                  <MenuItem mnemonicParsing="false" onAction="#handleAddSolarPanel" text="Add Solar Panel" />
+                  <MenuItem mnemonicParsing="false" onAction="#handleAddWashingMachine" text="Add Washing Machine" />
                   <MenuItem mnemonicParsing="false" text="Remove" />
             </items>
           </Menu>
@@ -30,10 +33,10 @@
       </MenuBar>
       <VBox>
          <children>
-            <Label fx:id="statusLabel" text="Label" />
+            <Label fx:id="statusLabel" text="Status" />
             <Accordion>
               <panes>
-                <TitledPane animated="false" text="Widgets">
+                <TitledPane animated="false" text="Devices">
                   <content>
                     <AnchorPane>
                            <children>
