@@ -22,7 +22,6 @@ public class MainWindow extends Scene {
     private final Network network;
 
     public MainWindow(Stage primaryStage, Network network) {
-        primaryStage.setMaximized(true);
         primaryStage.setOnCloseRequest(event -> {
             try {
                 EventBroker.getEventBroker().stop();
@@ -36,8 +35,9 @@ public class MainWindow extends Scene {
         new DashboardManager(smartmeter);
 
 
-        super(dashboard.getContent(), 200, 150);
+        super(dashboard.getContent(), 1000, 750);
 
+        primaryStage.setMaximized(true);
         this.setFill(Color.LIGHTGRAY);
         this.primaryStage = primaryStage;
         this.network = network;

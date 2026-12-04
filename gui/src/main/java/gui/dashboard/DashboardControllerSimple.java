@@ -52,7 +52,7 @@ public class DashboardControllerSimple{
         DashboardModel.getDashboardModel().getWidgets().addListener((ListChangeListener<WidgetPanel>) change -> {
             while (change.next()) {
                 for (WidgetPanel widget : change.getAddedSubList()) {
-                    widgets.add(widget.getContent(), id%4, id/4);
+                    widgets.add(widget.getContent(), (id-1)%4, (id-1)/4);
                 }
             }
         });
