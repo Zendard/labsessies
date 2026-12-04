@@ -55,8 +55,8 @@ public class Smartmeter extends Grabber implements Runnable{
     public void run() {
         while(running){
             JSONObject json = new JSONObject();
-            json.put("used_power", this.getTotalLoad());
-            json.put("generated_power", this.getPVGeneration());
+            json.put("used-power", this.getTotalLoad());
+            json.put("generated-power", this.getPVGeneration());
             json.put("timestamp", System.currentTimeMillis());
 
             String tekst = json.toString();
