@@ -35,7 +35,7 @@ public class DashboardManager {
         DevicePanel widget = switch (entity.deviceType()) {
             case "SolarPanels" -> new SolarPanelsPanel(entity.id(), smartmeter);
             case "WashingMachine" -> new WashingMachinePanel(entity.id(), smartmeter);
-            case "Battery" -> new BatteryPanel(entity.id(), smartmeter);
+            case "WindTurbine" -> new WindTurbinePanel(entity.id(), smartmeter);
             case "RobotVacuum" -> new RobotVacuumPanel(entity.id(), smartmeter);
             case "SmartMeter" -> new SmartMeterPanel(entity.id(), smartmeter);
             default -> null; // onbekend toestel: geen widget

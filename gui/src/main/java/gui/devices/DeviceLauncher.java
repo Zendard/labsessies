@@ -7,6 +7,7 @@ import network.Network;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -22,6 +23,7 @@ public class DeviceLauncher {
 
     static void main(String[] args) throws IOException, InterruptedException {
         if (args.length < 4 || (args.length - 2) % 2 != 0) {
+            System.out.println(Arrays.toString(args));
             System.out.println("Gebruik: host poort type id [type id ...]   bv. 5000 SolarPanels pv1 WashingMachine wm1");
             return;
         }
@@ -50,7 +52,7 @@ public class DeviceLauncher {
             Device device = switch (type) {
                 case "SolarPanels" -> new SolarPanels(id);
                 case "WashingMachine" -> new WashingMachine(id);
-                case "Battery" -> new Battery(id);
+                case "WindTurbine" -> new WindTurbine(id);
                 case "RobotVacuum" -> new RobotVacuum(id);
                 default -> throw new IllegalArgumentException("Onbekend type " + type);
             };

@@ -1,8 +1,8 @@
-order/BlacklistOrderProcessor.class
-order/OrderProcessor.class
+order\Customer.class
+main\Main$customer_thread.class
 module-info.class
-order/OrderProcessorTask.class
-order/OrderEvent.class
-main/Main$customer_thread.class
-order/Customer.class
-main/Main.class
+order\BlacklistOrderProcessor.class
+main\Main.class
+order\OrderProcessor.class
+order\OrderProcessorTask.class
+order\OrderEvent.class
