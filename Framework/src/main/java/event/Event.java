@@ -4,10 +4,10 @@ import java.io.Serializable;
 
 public class Event implements Serializable {
 
-    protected String type;
-    protected String message;
+    protected final String type;
+    protected final String message;
     private static long n = 0;
-    private long id = n++;
+    private final long id = n++;
 
     public Event(String type, String message) {
         this.type = type;

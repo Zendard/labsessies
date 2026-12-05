@@ -23,22 +23,31 @@ public class RobotVacuumPanel extends DevicePanel {
 
     private static final double DRIVE_DISTANCE = 95.0;
 
-    @FXML private Group robot;
-    @FXML private Group brush;
-    @FXML private Circle led;
-    @FXML private Label idLabel;
-    @FXML private Label powerLabel;
-    @FXML private Label statusLabel;
-    @FXML private Button startButton;
-    @FXML private Button stopButton;
+    @FXML
+    private Group robot;
+    @FXML
+    private Group brush;
+    @FXML
+    private Circle led;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label powerLabel;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button stopButton;
 
     private TranslateTransition drive;
     private RotateTransition brushSpin;
 
-    //constructor met id en smartmeter, worden pas bij initialize gekopelt om nullpointerexceptions te voorkomen
+    //constructor met id en smartmeter, worden pas bij initialize gekoppeld om NullPointerExceptions te voorkomen
     public RobotVacuumPanel(String id, Smartmeter smartmeter) {
-        super(id,smartmeter);
+        super(id, smartmeter);
     }
+
     //we creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
     @Override
     public RobotVacuumPanel createWidgetPanel() {
@@ -51,8 +60,9 @@ public class RobotVacuumPanel extends DevicePanel {
         }
         return this;
     }
-    //animatie worden gedefineert
-    //we registreren de objecten  bij de smartmeter (ster van het netwerk)
+
+    //animatie worden gedefinieerd
+    //we registreren de objecten bij de smartmeter (ster van het netwerk)
     @FXML
     private void initialize() {
         drive = new TranslateTransition(Duration.seconds(1.5), robot);
@@ -62,7 +72,7 @@ public class RobotVacuumPanel extends DevicePanel {
         drive.setCycleCount(Animation.INDEFINITE);
 
         brushSpin = new RotateTransition(Duration.seconds(0.4), brush);
-        brushSpin.setByAngle(360);
+        brushSpin.setByAngle(360.0);
         brushSpin.setCycleCount(Animation.INDEFINITE);
         brushSpin.setInterpolator(Interpolator.LINEAR);
 
@@ -70,8 +80,11 @@ public class RobotVacuumPanel extends DevicePanel {
 
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
-    /*verwerken van event dat naar de panel gestuurd is, deze events komen van het device-object dat achter deze widget zit en geeft
-    de nodige data die ons vertellen wat er gebeurt in het model
+
+    /*
+    Verwerken van event dat naar panel gestuurd is,
+    deze events komen van het device-object dat achter deze widget zit en
+    geeft de nodige data die ons vertellen wat er gebeurt in het model
      */
     private void verwerk(Event event) {
         if (event == null || !event.getType().equals("device-data")) {
@@ -83,6 +96,7 @@ public class RobotVacuumPanel extends DevicePanel {
         }
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
+
     //verwerking van de data uit het "RobotVacuum-model"
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", Math.abs(power)));
@@ -107,7 +121,8 @@ public class RobotVacuumPanel extends DevicePanel {
             led.setFill(Color.DODGERBLUE);
         }
     }
-    //het resp. opstarten en afsluiten van het echte toestel via een bericht via de smartmeter
+
+    // Het resp. opstarten en afsluiten van het echte toestel via een bericht via de smartmeter
     @FXML
     private void start() {
         smartmeter.sendAction(id, "start");

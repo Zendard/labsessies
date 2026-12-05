@@ -11,7 +11,7 @@ import javafx.stage.Stage;
 import network.Network;
 
 public class MainWindow extends Scene {
-    Stage primaryStage;
+    final Stage primaryStage;
 
     public MainWindow(Stage primaryStage, Network network) {
         primaryStage.setOnCloseRequest(event -> {
@@ -23,7 +23,7 @@ public class MainWindow extends Scene {
         });
         var dashboard = new DashboardPanel();
         var smartmeter = new Smartmeter();
-        dashboard.createDashboardPanel(smartmeter,network,primaryStage);
+        dashboard.createDashboardPanel(smartmeter, network, primaryStage);
         new DashboardManager(smartmeter);
 
 

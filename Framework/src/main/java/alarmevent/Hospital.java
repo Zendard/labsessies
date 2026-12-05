@@ -4,6 +4,7 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 
+@SuppressWarnings("ALL")
 public class Hospital implements EventListener {
 
     private String name;

@@ -1,10 +1,7 @@
 package gui;
 
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import gui.logger.LogManager;
 import javafx.beans.property.StringProperty;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -18,23 +15,22 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import network.Network;
 
-import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
 public class ConnectWindow extends Scene {
-    Stage primaryStage;
-    StringProperty portProperty;
-    StringProperty hostProperty;
-    Label error;
-    Network network;
+    final Stage primaryStage;
+    final StringProperty portProperty;
+    final StringProperty hostProperty;
+    final Label error;
+    final Network network;
 
     public ConnectWindow(Stage primaryStage, Network network) {
         var root = new VBox(16);
         root.setAlignment(Pos.CENTER);
         super(root, 500, 150);
         this.primaryStage = primaryStage;
-        this.network=network;
+        this.network = network;
         this.setFill(Color.LIGHTGRAY);
 
         var hostContainer = new HBox(16);
@@ -72,11 +68,7 @@ public class ConnectWindow extends Scene {
 
         var button = new Button("Ok");
         button.setFont(Font.font(16));
-        button.setOnAction(new EventHandler<ActionEvent>() {
-            public void handle(ActionEvent event) {
-                submitHandler();
-            }
-        });
+        button.setOnAction(_ -> submitHandler());
         root.getChildren().add(button);
     }
 
@@ -90,8 +82,9 @@ public class ConnectWindow extends Scene {
                     setError("Please enter a number between 1024 and 65535");
                 } else {
                     try {
-                        network.connect(host,port);
+                        network.connect(host, port);
                         primaryStage.close();
+                        LogManager.log("Conncted to "+host+":"+port);
                     } catch (Exception e) {
                         setError("Fout bij verbinding, poort al bezet?");
                     }

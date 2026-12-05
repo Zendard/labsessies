@@ -1,6 +1,7 @@
 package gui.logger;
 
 import eventbroker.Event;
+import eventbroker.EventPublisher;
 import gui.grabber.Grabber;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,6 +16,7 @@ public class LogManager {
 
     private final LogModel model = new LogModel();
     private final Parent view;
+    private static final EventPublisher publisher = new EventPublisher();
 
     public LogManager(Grabber grabber) throws IOException {
         //view laden met een controller die het model meekrijgt (vóór load!)
@@ -28,6 +30,24 @@ public class LogManager {
                 model.addLog(formatteer(nieuw));
             }
         });
+    }
+
+    public static void log(String message){
+        Event event = new Event("log",message);
+       publisher.publishEvent(event);
+       System.out.println("[LOG] "+message);
+    }
+
+    public static void warning(String message){
+        Event event = new Event("warning",message);
+        publisher.publishEvent(event);
+        System.err.println("[WARNING] "+message);
+    }
+
+    public static void error(String message){
+        Event event = new Event("error",message);
+        publisher.publishEvent(event);
+        System.err.println("[ERROR] "+message);
     }
 
     private String formatteer(Event e) {

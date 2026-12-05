@@ -1,73 +1,64 @@
 package gui;
 
 import eventbroker.EventBroker;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import network.Network;
 
 import java.io.IOException;
 
 public class LoginWindow extends Scene {
-    Stage primaryStage;
-    StringProperty portProperty;
-    Label error;
+    final Stage primaryStage;
+    final StringProperty portProperty;
+    final Label error;
 
     public LoginWindow(Stage primaryStage) {
         var root = new VBox(16);
         root.setAlignment(Pos.CENTER);
-        super(root,500,150);
-        this.primaryStage=primaryStage;
+        super(root, 500, 150);
+        this.primaryStage = primaryStage;
         this.setFill(Color.LIGHTGRAY);
 
         var text = new Label("Set port number:");
         text.setFont(Font.font(16));
         root.getChildren().add(text);
 
-        var textField= new TextField();
+        var textField = new TextField();
         textField.setMaxWidth(64);
         textField.setTooltip(new Tooltip("Port number"));
         textField.setAlignment(Pos.CENTER);
-        portProperty=textField.textProperty();
+        portProperty = textField.textProperty();
         root.getChildren().add(textField);
 
         error = new Label();
-        error.setFont( Font.font(16));
+        error.setFont(Font.font(16));
         error.setTextFill(Color.RED);
         root.getChildren().add(error);
 
         var button = new Button("Ok");
         button.setFont(Font.font(16));
-        button.setOnAction(new EventHandler<ActionEvent>() {
-            public void handle(ActionEvent event) {submitHandler();}
-        });
+        button.setOnAction(event -> submitHandler());
         root.getChildren().add(button);
     }
 
-    void submitHandler(){
+    void submitHandler() {
         try {
             int port = Integer.parseInt(portProperty.getValue().trim());
-            if (port<1024 || port>65535){
+            if (port < 1024 || port > 65535) {
                 portProperty.setValue("");
-               setError("Please enter a number between 1024 and 65535");
-            }else{
-                try{
+                setError("Please enter a number between 1024 and 65535");
+            } else {
+                try {
                     Network network = new Network(port);
                     EventBroker.getEventBroker().start();
-                    primaryStage.setScene(new MainWindow(primaryStage,network));
-                }catch(IOException e){
+                    primaryStage.setScene(new MainWindow(primaryStage, network));
+                } catch (IOException e) {
                     setError("Fout bij verbinding, poort al bezet?");
                 }
             }
@@ -78,7 +69,7 @@ public class LoginWindow extends Scene {
 
     }
 
-    void setError(String errorMessage){
+    void setError(String errorMessage) {
         error.setText(errorMessage);
     }
 }

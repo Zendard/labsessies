@@ -13,7 +13,7 @@ import java.util.Scanner;
  * Start toestellen zonder GUI in een EIGEN JVM (eigen EventBroker) en verbindt met de SmartMeter.
  * <p>
  * Program arguments: host poort type id [type id ...]
- * Voorbeeld:         127.0.0.1 5000 SolarPanels SP-1 WashingMachine WM-1
+ * Voorbeeld: 127.0.0.1 5000 SolarPanels SP-1 WashingMachine WM-1
  * <p>
  * Eerst de SmartMeter-GUI starten en inloggen op die poort, daarna deze launcher.
  */
@@ -34,7 +34,7 @@ public class DeviceLauncher {
         Network network = new Network();
         try {
             network.connect(host, poort);
-        } catch (RuntimeException e) {
+        } catch (Exception e) {
             System.out.println("Kan niet verbinden met de SmartMeter op poort " + poort + ". Draait de GUI en ben je ingelogd?");
             EventBroker.getEventBroker().stop();
             return;
@@ -63,6 +63,7 @@ public class DeviceLauncher {
         // 5. Netjes afsluiten
         for (Device device : devices) {
             device.terminate();
+            System.out.println("Gestopt: "+device.getId());
         }
         network.terminate();
         EventBroker.getEventBroker().stop();

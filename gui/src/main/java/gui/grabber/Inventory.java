@@ -3,12 +3,11 @@ package gui.grabber;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableSet;
 
-
 import java.util.HashSet;
 
 public class Inventory {
 
-    ObservableSet<Entity> detectedEntities = null;
+    final ObservableSet<Entity> detectedEntities;
 
     private static final Inventory instance = new Inventory();
 
@@ -16,8 +15,8 @@ public class Inventory {
         detectedEntities = FXCollections.observableSet(new HashSet<>());
     }
 
-    public boolean addEntity(Entity entity) {
-        return this.detectedEntities.add(entity);
+    public void addEntity(Entity entity) {
+        this.detectedEntities.add(entity);
     }
 
     public ObservableSet<Entity> getDetectedEntities() {

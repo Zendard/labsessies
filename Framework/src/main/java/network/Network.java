@@ -12,11 +12,9 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Network extends EventPublisher implements EventListener {
+    // COW want wordt aangepast in conncetionListener in een andere thread
     private final List<Connection> connections = new CopyOnWriteArrayList<>();
-    /*gewone array niet threadsfe, geeft problemen bij hetoverlopen, als iemand een listener toevoegd en we ondertussen bezig
-    zijn met handleEvent hebben we nietideaal gedrag, gebruik van CopyOnWriteArrayList vehinderd dat
-    -> waarom niet synchronized? dit zou minder resources vragen... */
-    private ConnectionListener connectionListener = null;
+    private ConnectionListener connectionListener;
 
     // Server
     public Network(int port) throws IOException {
@@ -27,26 +25,20 @@ public class Network extends EventPublisher implements EventListener {
     }
 
     // Client
-    public Network() throws IOException {
+    public Network() {
         super();
         EventBroker.getEventBroker().addEventListener(this);
     }
 
     public void connect(InetAddress host, int port) throws IOException {
-            Socket socket = new Socket(host, port);
-            Connection connection = new Connection(socket);
-            connection.receive(this);
-            connections.add(connection);
+        Socket socket = new Socket(host, port);
+        this.connect(socket);
     }
 
-    public void connect(Socket socket) {
-        try {
-            Connection connection = new Connection(socket);
-            connection.receive(this);
-            connections.add(connection);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public void connect(Socket socket) throws IOException {
+        Connection connection = new Connection(socket);
+        connection.receive(this);
+        connections.add(connection);
     }
 
     @Override
@@ -55,7 +47,7 @@ public class Network extends EventPublisher implements EventListener {
             try {
                 connection.send(e);
             } catch (IOException ex) {
-                System.out.println("een verbinding is weg...");
+                System.out.println("Een van de verbindingen is verbroken");
                 connection.close();
                 connections.remove(connection);
             }
@@ -64,9 +56,11 @@ public class Network extends EventPublisher implements EventListener {
 
     @Override
     public void terminate() {
+        // Stop connectionListener als die er is
         if (connectionListener != null) {
             connectionListener.terminate();
         }
+        // Sluit alle connections mooi af
         for (Connection connection : connections) {
             connection.close();
         }

@@ -5,8 +5,8 @@ import java.util.Set;
 
 final public class EventBroker {
 
-    protected Set<EventListener> listeners = new HashSet<EventListener>();
-    protected final static EventBroker broker = new EventBroker();
+    private final Set<EventListener> listeners = new HashSet<EventListener>();
+    private final static EventBroker broker = new EventBroker();
 
     private EventBroker() {
     }

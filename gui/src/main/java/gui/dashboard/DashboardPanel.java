@@ -5,7 +5,6 @@ import gui.grabber.Smartmeter;
 import gui.widgets.WidgetPanel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
-import gui.widgets.DevicePanel;
 import javafx.stage.Stage;
 import network.Network;
 
@@ -27,7 +26,7 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         this.getController().setNetwork(network);
         this.getController().setPrimaryStage(primaryStage);
 
-        //FXMLLOADER aanmaken
+        // FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
         // FXML-bestand inladen
         loader.setController(DashboardControllerSimple.getController());
@@ -37,16 +36,25 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        this.getController().initialize();
     }
 
     //getter- en setter controller
-    public void setController(DashboardControllerSimple controller){this.controller=controller;}
-    public DashboardControllerSimple getController(){return this.controller;}
+    public void setController(DashboardControllerSimple controller) {
+        this.controller = controller;
+    }
+
+    public DashboardControllerSimple getController() {
+        return this.controller;
+    }
 
     //getter en setter model
-    public void setModel(DashboardModel model){this.model=model;}
-    public DashboardModel getModel(){return this.model;}
+    public void setModel(DashboardModel model) {
+        this.model = model;
+    }
+
+    public DashboardModel getModel() {
+        return this.model;
+    }
 
     @Override
     public void propertyChange(PropertyChangeEvent propertyChangeEvent) {

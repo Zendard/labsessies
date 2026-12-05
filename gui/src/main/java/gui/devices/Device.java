@@ -85,6 +85,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
 
     @Override
     public void terminate() {
+        setState(false);
         running = false;
     }
 }

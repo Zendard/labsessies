@@ -1,14 +1,18 @@
 package gui.devices;
 
-public class WashingMachine extends Device{
+public class WashingMachine extends Device {
     private volatile double vermogen = -2500; //negatief vermogen betekent verbruiker
-    public WashingMachine(String id){super(id, "WashingMachine");}
-    @Override
-    protected double computePower(){
 
-        if( this.isOn()){
+    public WashingMachine(String id) {
+        super(id, "WashingMachine");
+    }
+
+    @Override
+    protected double computePower() {
+
+        if (this.isOn()) {
             return this.vermogen;
-        }else{
+        } else {
             return 0.0;
         }
     }

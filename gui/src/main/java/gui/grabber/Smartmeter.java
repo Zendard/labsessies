@@ -2,64 +2,70 @@ package gui.grabber;
 
 import eventbroker.Event;
 import eventbroker.EventPublisher;
+import gui.logger.LogManager;
 import org.json.JSONObject;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-public class Smartmeter extends Grabber implements Runnable{
+public class Smartmeter extends Grabber implements Runnable {
     //threadsafe hashmap
     private final ConcurrentHashMap<String, Double> vermogenPerDevice = new ConcurrentHashMap<>();
-    private volatile boolean running=false;
+    private volatile boolean running = false;
 
-    private final Thread runningThread = new Thread(this,"smartmeter");
+    private final Thread runningThread = new Thread(this, "smartmeter");
 
 
     private final EventPublisher publisher = new EventPublisher();/*=compositie patroon, een andere klasse
     in een klasse gebruiken, "has an"- relatie
 
     */
-    public Smartmeter(){this.runningThread.setDaemon(true);}
+
+    public Smartmeter() {
+        this.runningThread.setDaemon(true);
+    }
 
     @Override
-    protected void analyseEvent(Event event){
+    protected void analyseEvent(Event event) {
 
-        if(event.getType().equals("device-data")){
-        JSONObject json = new JSONObject(event.getPayload());
-        Double  power   =  json.getDouble("power");
-        String id = json.getString("id");
+        if (event.getType().equals("device-data")) {
+            JSONObject json = new JSONObject(event.getPayload());
+            Double power = json.getDouble("power");
+            String id = json.getString("id");
 
-        // Negeer batterijen voor vermogens
-        if (!json.getString("device-type").equals("Battery")) {
-            vermogenPerDevice.put(id, power);
-        }
+            // Negeer batterijen voor vermogens
+            if (!json.getString("device-type").equals("Battery")) {
+                vermogenPerDevice.put(id, power);
+            }
 
-        super.analyseEvent(event);
+            super.analyseEvent(event);
         }
     }
 
-    public double getTotalLoad(){
-        double som=0;
-        for(Double vermogen: vermogenPerDevice.values()){
-            if(vermogen<0){
+    public double getTotalLoad() {
+        double som = 0;
+        for (Double vermogen : vermogenPerDevice.values()) {
+            if (vermogen < 0) {
                 // Vermogen is negatief en totale load positief
                 som -= vermogen;
             }
         }
         return som;
     }
-    public double getPVGeneration(){
-        double som=0;
-        for(Double vermogen: vermogenPerDevice.values()){
-            if(vermogen>0){
-                som+=vermogen;
+
+    public double getPVGeneration() {
+        double som = 0;
+        for (Double vermogen : vermogenPerDevice.values()) {
+            if (vermogen > 0) {
+                som += vermogen;
             }
         }
         return som;
     }
+
     //periodisch totale verbruik en productie publishen
     @Override
     public void run() {
-        while(running){
+        while (running) {
             JSONObject json = new JSONObject();
             json.put("used-power", this.getTotalLoad());
             json.put("generated-power", this.getPVGeneration());
@@ -70,20 +76,27 @@ public class Smartmeter extends Grabber implements Runnable{
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                System.out.println("Er is iets fout met de smartmeter");
-                running=false;
+                LogManager.error("Er is iets fout met de smartmeter");
+                running = false;
             }
         }
     }
-    public void startSmartmeter(){this.running=true; this.runningThread.start(); }
-    public void stopSmartmeter(){this.running=false;}
+
+    public void startSmartmeter() {
+        this.running = true;
+        this.runningThread.start();
+    }
+
+    public void stopSmartmeter() {
+        this.running = false;
+    }
 
     @Override
     public void terminate() {
         this.stopSmartmeter();
     }
 
-    public void sendAction(String id, String action){
+    public void sendAction(String id, String action) {
         JSONObject json = new JSONObject();
         json.put("targetId", id);
         json.put("action", action);

@@ -26,12 +26,14 @@ import java.io.UncheckedIOException;
 /**
  * Widget die zonnepanelen voorstelt. Laadt zijn eigen SolarPanels.fxml;
  * de root daarvan komt in getContent() terecht.
- *
+ * <p>
  * Deze klasse is enkel VIEW: ze tekent wat je haar vertelt via showData(...).
  * Ze beslist zelf niets over aan/uit; dat komt uit de device-data van het toestel.
  */
 public class SolarPanelsPanel extends DevicePanel {
-    /** Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk. */
+    /**
+     * Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk.
+     */
     private static final double MAX_POWER = 7500.0;
 
     private static final Color DAY_SKY = Color.web("#bfe3ff");
@@ -39,17 +41,28 @@ public class SolarPanelsPanel extends DevicePanel {
     private static final Color PANEL_ON = Color.web("#2b6cb0");
     private static final Color PANEL_OFF = Color.web("#2b4c7e");
 
-    @FXML private Rectangle sky;
-    @FXML private Group sun;
-    @FXML private Polygon panel;
-    @FXML private Line glare;
-    @FXML private Circle ledLight;
-    @FXML private Label idLabel;
-    @FXML private Label powerLabel;
-    @FXML private ProgressBar outputBar;
-    @FXML private Label statusLabel;
-    @FXML private Button startButton;
-    @FXML private Button stopButton;
+    @FXML
+    private Rectangle sky;
+    @FXML
+    private Group sun;
+    @FXML
+    private Polygon panel;
+    @FXML
+    private Line glare;
+    @FXML
+    private Circle ledLight;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label powerLabel;
+    @FXML
+    private ProgressBar outputBar;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button stopButton;
 
     private RotateTransition sunSpin;
     private FadeTransition glareBlink;
@@ -60,7 +73,7 @@ public class SolarPanelsPanel extends DevicePanel {
      * Daarna createWidgetPanel() oproepen om de FXML te laden.
      */
     public SolarPanelsPanel(String id, Smartmeter smartmeter) {
-        super(id,smartmeter);
+        super(id, smartmeter);
     }
 
     @Override
@@ -99,7 +112,7 @@ public class SolarPanelsPanel extends DevicePanel {
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
 
-    /** Enkel device-data van MIJN toestel gebruiken; al de rest negeren. */
+    // Enkel device-data van MIJN toestel gebruiken; rest negeren.
     private void verwerk(Event event) {
         if (event == null || !event.getType().equals("device-data")) {
             return;
@@ -111,7 +124,9 @@ public class SolarPanelsPanel extends DevicePanel {
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    /** Toont welk toestel deze widget voorstelt. */
+    /**
+     * Toont welk toestel deze widget voorstelt.
+     */
     public void showId(String id) {
         idLabel.setText("id: " + id);
     }
@@ -125,7 +140,7 @@ public class SolarPanelsPanel extends DevicePanel {
      */
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", power));
-        outputBar.setProgress(Math.max(0, Math.min(1, power / MAX_POWER)));
+        outputBar.setProgress(Math.clamp(power / MAX_POWER, 0, 1));
 
         if (on) {
             sky.setFill(DAY_SKY);

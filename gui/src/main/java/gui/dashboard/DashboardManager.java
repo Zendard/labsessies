@@ -3,11 +3,8 @@ package gui.dashboard;
 import gui.grabber.Entity;
 import gui.grabber.Inventory;
 import gui.grabber.Smartmeter;
-import gui.widgets.BatteryPanel;
-import gui.widgets.RobotVacuumPanel;
-import gui.widgets.SolarPanelsPanel;
-import gui.widgets.WashingMachinePanel;
-import gui.widgets.DevicePanel;
+import gui.logger.LogManager;
+import gui.widgets.*;
 import javafx.collections.SetChangeListener;
 
 /*
@@ -20,13 +17,12 @@ public class DashboardManager {
     public DashboardManager(Smartmeter smartmeter) {
         this.smartmeter = smartmeter;
 
-        // 1. Toestellen die al ontdekt waren vóór deze manager bestond
+        // Toestellen die al ontdekt waren vóór deze manager bestond
         for (Entity entity : Inventory.getInstance().getDetectedEntities()) {
             voegWidgetToe(entity);
         }
 
-        //Toestellen die later nog bijkomen
-        //Cast nodig: addListener bestaat ook voor InvalidationListener -> lambda is anders dubbelzinnig.
+        // Toestellen die later nog bijkomen
         Inventory.getInstance().getDetectedEntities().addListener((SetChangeListener<Entity>) change -> {
             if (change.wasAdded()) {
                 voegWidgetToe(change.getElementAdded());
@@ -44,7 +40,7 @@ public class DashboardManager {
             default -> null; // onbekend toestel: geen widget
         };
         if (widget == null) {
-            System.out.println("Geen widget voor type " + entity.getDeviceType());
+            LogManager.error("Geen widget voor type " + entity.getDeviceType());
             return;
         }
         // createWidgetPanel() laadt de FXML; zonder dit is getContent() null

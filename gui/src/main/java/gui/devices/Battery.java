@@ -6,43 +6,45 @@ import org.json.JSONObject;
 
 public class Battery extends Device {
     private static final float MAX_ENERGIE = 200000;
-    private float vermogenVerschil = 0;
-    private float opgeslagenEnergie = 0;
+    private float vermogenVerschil;
+    private float opgeslagenEnergie;
 
-    public Battery(String id) {
+    public Battery(final String id) {
         super(id, "Battery");
         // Luister naar smartmeter-data events om vermogenVerschil te berekenen
         EventBroker.getEventBroker().addEventListener("smartmeter-data", this);
-        this.setState(true);
+        setState(true);
     }
 
     @Override
     protected double computePower() {
-        if (!isOn()) {
+        if (!this.isOn()) {
             return 0;
         }
-        if (((opgeslagenEnergie) > 0 && vermogenVerschil < 0) || (vermogenVerschil > 0 && (opgeslagenEnergie) < MAX_ENERGIE)) {
+        final boolean magOpladen = (0 < vermogenVerschil && Battery.MAX_ENERGIE > (opgeslagenEnergie));
+        final boolean magDischargen = (0 < (opgeslagenEnergie) && 0 > vermogenVerschil);
+        if (magOpladen || magDischargen) {
             // Negatief want we willen verbruiken bij overschot en afgeven bij tekort
-            return -vermogenVerschil;
+            return -this.vermogenVerschil;
         } else {
             return 0;
         }
     }
 
     @Override
-    public void handleEvent(Event e) {
+    public void handleEvent(final Event e) {
         super.handleEvent(e);
         // Check of batterij aan staat
-        if (!this.isOn()) return;
+        if (!isOn()) return;
         // Enkel geïnteresseerd in smartmeter-data events
-        if (!e.getType().equals("smartmeter-data")) return;
+        if (!"smartmeter-data".equals(e.getType())) return;
 
-        JSONObject json = new JSONObject(e.getMessage());
-        int usedPower = json.getInt("used-power");
-        int generatedPower = json.getInt("generated-power");
+        final JSONObject json = new JSONObject(e.getMessage());
+        final int usedPower = json.getInt("used-power");
+        final int generatedPower = json.getInt("generated-power");
 
-        vermogenVerschil = generatedPower - usedPower;
+        this.vermogenVerschil = generatedPower - usedPower;
         // Opgeslagen energie moet tussen 0 en MAX_ENERGIE liggen
-        opgeslagenEnergie = Math.clamp(opgeslagenEnergie + vermogenVerschil, 0, MAX_ENERGIE);
+        this.opgeslagenEnergie = Math.clamp(this.opgeslagenEnergie + this.vermogenVerschil, 0, Battery.MAX_ENERGIE);
     }
 }

@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.*;
 import java.net.*;
 
+@SuppressWarnings("ALL")
 public class Server {
 
     private static ArrayList<Person> db = new ArrayList<Person>();

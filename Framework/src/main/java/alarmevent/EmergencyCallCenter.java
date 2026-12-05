@@ -2,6 +2,7 @@ package alarmevent;
 
 import eventbroker.EventPublisher;
 
+@SuppressWarnings("ALL")
 public class EmergencyCallCenter extends EventPublisher{
     
     private String emergencyNumber;

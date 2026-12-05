@@ -3,15 +3,16 @@ package gui.grabber;
 import java.util.Objects;
 
 public class Entity {
-    private String deviceType;
-    private String id;
+    private final String deviceType;
+    private final String id;
+
+    public Entity(String deviceType, String id) {
+        this.deviceType = deviceType;
+        this.id = id;
+    }
 
     public String getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     @Override
@@ -31,10 +32,6 @@ public class Entity {
         return "Entity{" +
                 "id='" + id + '\'' +
                 '}';
-    }
-
-    public void setDeviceType(String deviceType) {
-        this.deviceType = deviceType;
     }
 
     public String getDeviceType() {
