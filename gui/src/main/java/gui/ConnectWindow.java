@@ -84,7 +84,7 @@ public class ConnectWindow extends Scene {
                     try {
                         network.connect(host, port);
                         primaryStage.close();
-                        LogManager.log("Conncted to "+host+":"+port);
+                        LogManager.log("Conncted to " + host + ":" + port);
                     } catch (Exception e) {
                         setError("Fout bij verbinding, poort al bezet?");
                     }
@@ -95,7 +95,7 @@ public class ConnectWindow extends Scene {
             }
         } catch (UnknownHostException e) {
             hostProperty.setValue("");
-            setError("Please enter a valid host address");
+            setError("Please enter a valid host address!");
         }
 
     }

@@ -9,7 +9,6 @@ public class WashingMachine extends Device {
 
     @Override
     protected double computePower() {
-
         if (this.isOn()) {
             return this.vermogen;
         } else {

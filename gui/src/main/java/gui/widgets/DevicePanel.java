@@ -1,10 +1,8 @@
 package gui.widgets;
 
 import gui.grabber.Smartmeter;
-import javafx.scene.layout.Pane;
 
 public class DevicePanel extends WidgetPanel {
-    Pane content = null;
     public final String id;
     final Smartmeter smartmeter;
 

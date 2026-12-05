@@ -7,12 +7,15 @@ import java.util.HashSet;
 
 public class Inventory {
 
-    final ObservableSet<Entity> detectedEntities;
-
     private static final Inventory instance = new Inventory();
+    final ObservableSet<Entity> detectedEntities;
 
     private Inventory() {
         detectedEntities = FXCollections.observableSet(new HashSet<>());
+    }
+
+    public static Inventory getInstance() {
+        return instance;
     }
 
     public void addEntity(Entity entity) {
@@ -21,9 +24,5 @@ public class Inventory {
 
     public ObservableSet<Entity> getDetectedEntities() {
         return detectedEntities;
-    }
-
-    public static Inventory getInstance() {
-        return instance;
     }
 }

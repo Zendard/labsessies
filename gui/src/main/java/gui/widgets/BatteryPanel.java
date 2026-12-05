@@ -17,10 +17,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-/**
- * Widget die een thuisbatterij voorstelt (producer).
- * Aan = ontladen: levert stroom aan het huis. De vulling toont het geleverde vermogen.
- */
 public class BatteryPanel extends DevicePanel {
 
     private static final double MAX_FILL_WIDTH = 117.0; // binnenbreedte van de behuizing
@@ -73,13 +69,13 @@ public class BatteryPanel extends DevicePanel {
     }
 
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        // Verwerk enkel device-data events
+        if (event == null || !event.getType().equals("device-data")) return;
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+
+        // Verwerk enkel events voor deze batterij
+        if (!json.getString("id").equals(id)) return;
+
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 

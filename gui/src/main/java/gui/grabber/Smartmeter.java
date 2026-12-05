@@ -8,17 +8,11 @@ import org.json.JSONObject;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Smartmeter extends Grabber implements Runnable {
-    //threadsafe hashmap
+    // Threadsafe hashmap
     private final ConcurrentHashMap<String, Double> vermogenPerDevice = new ConcurrentHashMap<>();
-    private volatile boolean running = false;
-
     private final Thread runningThread = new Thread(this, "smartmeter");
-
-
-    private final EventPublisher publisher = new EventPublisher();/*=compositie patroon, een andere klasse
-    in een klasse gebruiken, "has an"- relatie
-
-    */
+    private final EventPublisher publisher = new EventPublisher();
+    private volatile boolean running = false;
 
     public Smartmeter() {
         this.runningThread.setDaemon(true);
@@ -26,18 +20,18 @@ public class Smartmeter extends Grabber implements Runnable {
 
     @Override
     protected void analyseEvent(Event event) {
+        // Analyseer event in Grabber (onbekende entity toevoegen aan inventory)
+        super.analyseEvent(event);
+        // Analyseer enkel device-data events
+        if (!event.getType().equals("device-data")) return;
 
-        if (event.getType().equals("device-data")) {
-            JSONObject json = new JSONObject(event.getPayload());
-            Double power = json.getDouble("power");
-            String id = json.getString("id");
+        JSONObject json = new JSONObject(event.getPayload());
+        Double power = json.getDouble("power");
+        String id = json.getString("id");
 
-            // Negeer batterijen voor vermogens
-            if (!json.getString("device-type").equals("Battery")) {
-                vermogenPerDevice.put(id, power);
-            }
-
-            super.analyseEvent(event);
+        // Negeer batterijen voor vermogens
+        if (!json.getString("device-type").equals("Battery")) {
+            vermogenPerDevice.put(id, power);
         }
     }
 
@@ -62,7 +56,7 @@ public class Smartmeter extends Grabber implements Runnable {
         return som;
     }
 
-    //periodisch totale verbruik en productie publishen
+    // Periodisch totale verbruik en productie publishen
     @Override
     public void run() {
         while (running) {
@@ -87,13 +81,9 @@ public class Smartmeter extends Grabber implements Runnable {
         this.runningThread.start();
     }
 
-    public void stopSmartmeter() {
-        this.running = false;
-    }
-
     @Override
     public void terminate() {
-        this.stopSmartmeter();
+        this.running = false;
     }
 
     public void sendAction(String id, String action) {

@@ -1,6 +1,7 @@
 package gui.devices;
 
 import eventbroker.EventBroker;
+import gui.logger.LogManager;
 import network.Network;
 
 import java.io.IOException;
@@ -27,20 +28,21 @@ public class DeviceLauncher {
         InetAddress host = InetAddress.getByName(args[0]);
         int poort = Integer.parseInt(args[1]);
 
-        // 1. Eigen broker starten: anders worden events nooit verwerkt
+        // Eigen broker starten: anders worden events nooit verwerkt
         EventBroker.getEventBroker().start();
 
-        // 2. Als CLIENT verbinden met de SmartMeter (die is de server)
+        // Als client verbinden met de eventbroker van de server
         Network network = new Network();
         try {
             network.connect(host, poort);
         } catch (Exception e) {
-            System.out.println("Kan niet verbinden met de SmartMeter op poort " + poort + ". Draait de GUI en ben je ingelogd?");
+            LogManager.error("Kan niet verbinden met " + host + ":" + poort + ". Draait de GUI en ben je ingelogd?");
             EventBroker.getEventBroker().stop();
             return;
         }
-        System.out.println("Verbonden met SmartMeter op " + host + ":" + poort);
-        // 3. Toestellen maken en starten (pas NA connect, anders gaan de eerste berichten verloren)
+        LogManager.log("Verbonden met SmartMeter op " + host + ":" + poort);
+
+        // Toestellen maken en starten (pas NA connect, anders gaan de eerste berichten verloren)
         List<Device> devices = new ArrayList<>();
         for (int i = 2; i + 1 < args.length; i += 2) {
             String type = args[i];
@@ -54,7 +56,7 @@ public class DeviceLauncher {
             };
             device.startDevice();
             devices.add(device);
-            System.out.println("Gestart: " + type + " " + id);
+            LogManager.log("Gestart: " + type + " " + id);
         }
         // 4. Wachten: de toestel-threads zijn daemon → zonder dit stopt de JVM meteen
         System.out.println("Druk op Enter om te stoppen...");
@@ -63,10 +65,10 @@ public class DeviceLauncher {
         // 5. Netjes afsluiten
         for (Device device : devices) {
             device.terminate();
-            System.out.println("Gestopt: "+device.getId());
+            LogManager.log("Gestopt: " + device.getId());
         }
         network.terminate();
         EventBroker.getEventBroker().stop();
-        System.out.println("Toestellen gestopt.");
+        LogManager.log("Toestellen gestopt.");
     }
 }

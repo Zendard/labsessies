@@ -43,12 +43,12 @@ public class RobotVacuumPanel extends DevicePanel {
     private TranslateTransition drive;
     private RotateTransition brushSpin;
 
-    //constructor met id en smartmeter, worden pas bij initialize gekoppeld om NullPointerExceptions te voorkomen
+    // Constructor met id en smartmeter, worden pas bij initialize gekoppeld om NullPointerExceptions te voorkomen
     public RobotVacuumPanel(String id, Smartmeter smartmeter) {
         super(id, smartmeter);
     }
 
-    //we creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
+    // We creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
     @Override
     public RobotVacuumPanel createWidgetPanel() {
         FXMLLoader loader = new FXMLLoader(RobotVacuumPanel.class.getResource("RobotVacuum.fxml"));
@@ -61,8 +61,8 @@ public class RobotVacuumPanel extends DevicePanel {
         return this;
     }
 
-    //animatie worden gedefinieerd
-    //we registreren de objecten bij de smartmeter (ster van het netwerk)
+    // Animatie worden gedefinieerd
+    // We registreren de objecten bij de smartmeter (ster van het netwerk)
     @FXML
     private void initialize() {
         drive = new TranslateTransition(Duration.seconds(1.5), robot);
@@ -81,23 +81,15 @@ public class RobotVacuumPanel extends DevicePanel {
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
 
-    /*
-    Verwerken van event dat naar panel gestuurd is,
-    deze events komen van het device-object dat achter deze widget zit en
-    geeft de nodige data die ons vertellen wat er gebeurt in het model
-     */
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        if (event == null || !event.getType().equals("device-data")) return;
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+
+        if (!json.getString("id").equals(id)) return;
+
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    //verwerking van de data uit het "RobotVacuum-model"
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", Math.abs(power)));
         startButton.setDisable(on);

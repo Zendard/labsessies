@@ -4,6 +4,7 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 import eventbroker.EventPublisher;
+import gui.logger.LogManager;
 import org.json.JSONObject;
 
 //Template-methode patroon
@@ -42,7 +43,7 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                System.out.println("Er is iets fout met " + this.id + this.deviceType);
+                LogManager.error("Er is iets fout met " + this.id + this.deviceType);
                 running = false;
             }
         }
@@ -57,10 +58,12 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
     public void handleEvent(Event e) {
         // Behandel enkel device-action events
         if (!e.getType().equals("device-action")) return;
+
         JSONObject json = new JSONObject(e.getPayload());
 
         String doel = json.getString("targetId");
         String action = json.getString("action");
+
         if (doel.equals(this.id)) {
             switch (action) {
                 case "start" -> this.state = true;

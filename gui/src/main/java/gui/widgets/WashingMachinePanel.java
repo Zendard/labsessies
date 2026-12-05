@@ -19,13 +19,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-/**
- * Widget die een wasmachine voorstelt. Laadt zijn eigen WashingMachine.fxml;
- * de root daarvan komt in getContent() terecht.
- * <p>
- * Enkel VIEW: toont wat het toestel meldt via device-data (single source of truth).
- * De knoppen sturen enkel een verzoek (device-action) via de Smartmeter.
- */
 public class WashingMachinePanel extends DevicePanel {
     @FXML
     private Group drum;
@@ -76,9 +69,7 @@ public class WashingMachinePanel extends DevicePanel {
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
 
-    /**
-     * Enkel device-data van MIJN toestel gebruiken; rest negeren.
-     */
+    // Enkel device-data van MIJN toestel gebruiken; rest negeren.
     private void verwerk(Event event) {
         if (event == null || !event.getType().equals("device-data")) return;
 
@@ -88,12 +79,6 @@ public class WashingMachinePanel extends DevicePanel {
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    /**
-     * Past de tekening aan aan de laatst ontvangen device-data.
-     *
-     * @param on    state uit de device-data
-     * @param power power uit de device-data (W, negatief = verbruik)
-     */
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", Math.abs(power)));
         startButton.setDisable(on);
@@ -114,7 +99,6 @@ public class WashingMachinePanel extends DevicePanel {
 
     @FXML
     private void start() {
-        // Enkel een VERZOEK: de view past zich pas aan als het toestel state=true meldt.
         smartmeter.sendAction(id, "start");
     }
 

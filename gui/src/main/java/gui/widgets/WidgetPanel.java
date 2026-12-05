@@ -3,7 +3,7 @@ package gui.widgets;
 import javafx.scene.layout.Pane;
 
 public class WidgetPanel {
-    Pane content = null;
+    Pane content;
 
     public WidgetPanel createWidgetPanel() {
         return null;

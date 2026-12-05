@@ -23,17 +23,8 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-/**
- * Widget die zonnepanelen voorstelt. Laadt zijn eigen SolarPanels.fxml;
- * de root daarvan komt in getContent() terecht.
- * <p>
- * Deze klasse is enkel VIEW: ze tekent wat je haar vertelt via showData(...).
- * Ze beslist zelf niets over aan/uit; dat komt uit de device-data van het toestel.
- */
 public class SolarPanelsPanel extends DevicePanel {
-    /**
-     * Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk.
-     */
+    // Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk.
     private static final double MAX_POWER = 7500.0;
 
     private static final Color DAY_SKY = Color.web("#bfe3ff");
@@ -67,11 +58,6 @@ public class SolarPanelsPanel extends DevicePanel {
     private RotateTransition sunSpin;
     private FadeTransition glareBlink;
 
-
-    /**
-     * Optie B: de widget krijgt zijn toestel-id en de Smartmeter mee.
-     * Daarna createWidgetPanel() oproepen om de FXML te laden.
-     */
     public SolarPanelsPanel(String id, Smartmeter smartmeter) {
         super(id, smartmeter);
     }
@@ -114,30 +100,17 @@ public class SolarPanelsPanel extends DevicePanel {
 
     // Enkel device-data van MIJN toestel gebruiken; rest negeren.
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        if (event == null || !event.getType().equals("device-data")) return;
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+
+        if (!json.getString("id").equals(id)) return;
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    /**
-     * Toont welk toestel deze widget voorstelt.
-     */
     public void showId(String id) {
         idLabel.setText("id: " + id);
     }
 
-    /**
-     * Past de tekening aan aan de laatst ontvangen device-data.
-     * Moet op de FX-thread opgeroepen worden.
-     *
-     * @param on    state uit de device-data
-     * @param power power uit de device-data (W, positief = productie)
-     */
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", power));
         outputBar.setProgress(Math.clamp(power / MAX_POWER, 0, 1));
@@ -166,7 +139,6 @@ public class SolarPanelsPanel extends DevicePanel {
 
     @FXML
     private void start() {
-        // Enkel een VERZOEK: de view past zich pas aan als het toestel state=true meldt.
         smartmeter.sendAction(id, "start");
     }
 
