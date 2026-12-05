@@ -148,6 +148,9 @@ public class DashboardControllerSimple {
         dashboardModel.getWidgets().clear();
         widgets.getChildren().clear();
         dashboardModel.setStatusMessage("Removed devices");
+
+        grabber.stopSmartmeter();
+        grabber.startSmartmeter();
     }
 
     @FXML

@@ -26,13 +26,20 @@ public class BatteryPanel extends DevicePanel {
     private static final double MAX_FILL_WIDTH = 117.0; // binnenbreedte van de behuizing
     private static final double MAX_POWER = 2000.0;
 
-    @FXML private Rectangle fillRect;
-    @FXML private Polygon bolt;
-    @FXML private Label idLabel;
-    @FXML private Label powerLabel;
-    @FXML private Label statusLabel;
-    @FXML private Button startButton;
-    @FXML private Button stopButton;
+    @FXML
+    private Rectangle fillRect;
+    @FXML
+    private Polygon bolt;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label powerLabel;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button stopButton;
 
     private FadeTransition boltBlink;
 
@@ -78,14 +85,18 @@ public class BatteryPanel extends DevicePanel {
 
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", power));
-        fillRect.setWidth(MAX_FILL_WIDTH * Math.clamp(power / MAX_POWER, 0, 1));
+        fillRect.setWidth(MAX_FILL_WIDTH * Math.clamp(Math.abs(power) / MAX_POWER, 0, 1));
         startButton.setDisable(on);
         stopButton.setDisable(!on);
 
         if (on) {
-            if (power>0) statusLabel.setText("Discharging");
-            else statusLabel.setText("Charging");
-            fillRect.setFill(Color.LIMEGREEN);
+            if (power > 0) {
+                statusLabel.setText("Discharging");
+                fillRect.setFill(Color.RED);
+            } else {
+                statusLabel.setText("Charging");
+                fillRect.setFill(Color.LIMEGREEN);
+            }
             bolt.setVisible(true);
             boltBlink.play();
         } else {
