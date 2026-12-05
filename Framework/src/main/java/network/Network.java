@@ -4,6 +4,7 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 import eventbroker.EventPublisher;
+
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.Socket;
@@ -20,7 +21,7 @@ public class Network extends EventPublisher implements EventListener {
     // Server
     public Network(int port) throws IOException {
         super();
-        connectionListener= new ConnectionListener(this,port);
+        connectionListener = new ConnectionListener(this, port);
         EventBroker.getEventBroker().addEventListener(this);
         connectionListener.start();
     }
@@ -31,7 +32,7 @@ public class Network extends EventPublisher implements EventListener {
         EventBroker.getEventBroker().addEventListener(this);
     }
 
-    public void connect(InetAddress host,int port){
+    public void connect(InetAddress host, int port) {
         try {
             Socket socket = new Socket(host, port);
             Connection connection = new Connection(socket);
@@ -43,7 +44,7 @@ public class Network extends EventPublisher implements EventListener {
 
     }
 
-    public void connect (Socket socket){
+    public void connect(Socket socket) {
         try {
             Connection connection = new Connection(socket);
             connection.receive(this);
@@ -55,23 +56,23 @@ public class Network extends EventPublisher implements EventListener {
 
     @Override
     public void handleEvent(Event e) {
-            for(Connection connection:connections) {
-                try{
-                connection.send(e);}
-            catch (IOException ex) {
-            System.out.println("een verbinding is weg...");
-            connection.close();
-            connections.remove(connection);
-        }
+        for (Connection connection : connections) {
+            try {
+                connection.send(e);
+            } catch (IOException ex) {
+                System.out.println("een verbinding is weg...");
+                connection.close();
+                connections.remove(connection);
+            }
         }
     }
 
     @Override
     public void terminate() {
-        if (connectionListener != null){
+        if (connectionListener != null) {
             connectionListener.terminate();
         }
-        for(Connection connection:connections) {
+        for (Connection connection : connections) {
             connection.close();
         }
     }

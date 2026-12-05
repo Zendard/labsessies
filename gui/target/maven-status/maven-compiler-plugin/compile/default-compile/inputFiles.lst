@@ -4,6 +4,7 @@
 /home/zendard/repos/labsessies/gui/src/main/java/gui/dashboard/DashboardManager.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/dashboard/DashboardModel.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/dashboard/DashboardPanel.java
+/home/zendard/repos/labsessies/gui/src/main/java/gui/devices/Battery.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/devices/Device.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/devices/DeviceLauncher.java
 /home/zendard/repos/labsessies/gui/src/main/java/gui/devices/SolarPanels.java

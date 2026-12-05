@@ -78,12 +78,13 @@ public class BatteryPanel extends DevicePanel {
 
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", power));
-        fillRect.setWidth(MAX_FILL_WIDTH * Math.max(0, Math.min(1, power / MAX_POWER)));
+        fillRect.setWidth(MAX_FILL_WIDTH * Math.clamp(power / MAX_POWER, 0, 1));
         startButton.setDisable(on);
         stopButton.setDisable(!on);
 
         if (on) {
-            statusLabel.setText("Discharging");
+            if (power>0) statusLabel.setText("Discharging");
+            else statusLabel.setText("Charging");
             fillRect.setFill(Color.LIMEGREEN);
             bolt.setVisible(true);
             boltBlink.play();

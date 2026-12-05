@@ -16,8 +16,6 @@ public class Main extends javafx.application.Application {
         }
 
         public static void main(String[] args) {
-            new WashingMachine("WM-0").startDevice();
-            new SolarPanels("SP-1").startDevice();
             launch(args);
         }
 

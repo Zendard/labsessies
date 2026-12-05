@@ -21,7 +21,7 @@ public class DashboardControllerSimple {
     private DashboardModel dashboardModel;
     private Smartmeter grabber;
     private int id = 0;
-    private final long baseTimestamp = System.currentTimeMillis();
+    private long baseTimestamp = System.currentTimeMillis();
 
     @FXML
     private LineChart<Integer, Integer> chart;
@@ -57,6 +57,7 @@ public class DashboardControllerSimple {
             while (change.next()) {
                 for (DevicePanel widget : change.getAddedSubList()) {
                     widgets.getChildren().add(widget.getContent());
+                    dashboardModel.setStatusMessage("Added "+widget.id);
                 }
             }
         });
@@ -73,7 +74,9 @@ public class DashboardControllerSimple {
 
         // Voeg de data series toe aan de grafiek
         chart.getData().add(dashboardModel.getGeneratedPowerSeries());
+        dashboardModel.getGeneratedPowerSeries().getNode().setStyle("-fx-stroke:#00ff00;");
         chart.getData().add(dashboardModel.getUsedPowerSeries());
+        dashboardModel.getUsedPowerSeries().getNode().setStyle("-fx-stroke:#ff0000;");
         chart.getXAxis().setAutoRanging(true);
         chart.getYAxis().setAutoRanging(true);
 
@@ -91,7 +94,7 @@ public class DashboardControllerSimple {
 
             // Voeg nieuwe gegevens toe aan de series
             dashboardModel.getGeneratedPowerSeries().getData().add(new XYChart.Data<>(timestamp, generatedPower));
-            dashboardModel.getUsedPowerSeries().getData().add(new XYChart.Data<>(timestamp, usedPower));
+            dashboardModel.getUsedPowerSeries().getData().add(new XYChart.Data<>(timestamp, -usedPower));
         });
 
         // Voeg automatisch widget panels toe als we device-data events ontvangen
@@ -122,34 +125,17 @@ public class DashboardControllerSimple {
     }
 
     @FXML
-    private void handleAddBattery() {
-        dashboardModel.setStatusMessage("Added Battery");
-        var battery = new BatteryPanel("B-" + id++, grabber);
-        battery.createWidgetPanel();
-        dashboardModel.getWidgets().add(battery);
+    private void removeDevices(){
+        dashboardModel.getWidgets().clear();
+        widgets.getChildren().clear();
+        dashboardModel.setStatusMessage("Removed devices");
     }
 
     @FXML
-    private void handleAddRobotVacuum() {
-        dashboardModel.setStatusMessage("Added Robot vacuum");
-        var panel = new RobotVacuumPanel("RV-" + id++, grabber);
-        panel.createWidgetPanel();
-        dashboardModel.getWidgets().add(panel);
-    }
-
-    @FXML
-    private void handleAddSolarPanel() {
-        dashboardModel.setStatusMessage("Added Solar panel");
-        var panel = new SolarPanelsPanel("SP-" + id++, grabber);
-        panel.createWidgetPanel();
-        dashboardModel.getWidgets().add(panel);
-    }
-
-    @FXML
-    private void handleAddWashingMachine() {
-        dashboardModel.setStatusMessage("Added Washing Machine");
-        var panel = new WashingMachinePanel("WM-" + id++, grabber);
-        panel.createWidgetPanel();
-        dashboardModel.getWidgets().add(panel);
+    private void resetChart(){
+        dashboardModel.getUsedPowerSeries().getData().clear();
+        dashboardModel.getGeneratedPowerSeries().getData().clear();
+        baseTimestamp=System.currentTimeMillis();
+        dashboardModel.setStatusMessage("Reset chart");
     }
 }

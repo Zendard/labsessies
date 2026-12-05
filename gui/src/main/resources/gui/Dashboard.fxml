@@ -2,69 +2,53 @@
 
 <?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.Accordion?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<FlowPane alignment="TOP_CENTER" columnHalignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="961.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <MenuBar prefHeight="27.0" prefWidth="962.0">
-        <menus>
-          <Menu mnemonicParsing="false" text="Devices">
-            <items>
-              <MenuItem mnemonicParsing="false" onAction="#handleAddBattery" text="Add Battery" />
-                  <MenuItem mnemonicParsing="false" onAction="#handleAddRobotVacuum" text="Add Robot Vacuum" />
-                  <MenuItem mnemonicParsing="false" onAction="#handleAddSolarPanel" text="Add Solar Panel" />
-                  <MenuItem mnemonicParsing="false" onAction="#handleAddWashingMachine" text="Add Washing Machine" />
-                  <MenuItem mnemonicParsing="false" text="Remove" />
-            </items>
-          </Menu>
-        </menus>
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+         <menus>
+            <Menu mnemonicParsing="false" text="Devices">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#removeDevices" text="Remove devices" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Chart">
+              <items>
+                <MenuItem mnemonicParsing="false" onAction="#resetChart" text="Reset" />
+              </items>
+            </Menu>
+         </menus>
       </MenuBar>
-      <VBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="statusLabel" text="Status" />
-            <Accordion>
-              <panes>
-                <TitledPane animated="false" text="Devices">
-                  <content>
-                    <AnchorPane>
-                           <children>
-                              <FlowPane fx:id="widgets" orientation="VERTICAL" prefHeight="200.0" prefWidth="200.0" />
-                           </children>
-                        </AnchorPane>
-                  </content>
-                </TitledPane>
-                <TitledPane animated="false" text="Chart">
-                  <content>
-                    <AnchorPane>
-                           <children>
-                              <LineChart fx:id="chart" prefHeight="400.0" prefWidth="900.0" title="Power Chart">
-                                <xAxis>
-                                  <NumberAxis label="Timestamp" />
-                                </xAxis>
-                                <yAxis>
-                                  <NumberAxis label="Power" side="LEFT" />
-                                </yAxis>
-                              </LineChart>
-                           </children>
-                        </AnchorPane>
-                  </content>
-                </TitledPane>
-                <TitledPane animated="false" text="Logs">
-                  <content>
-                    <AnchorPane fx:id="logs" prefHeight="420.0" prefWidth="926.0" />
-                  </content>
-                </TitledPane>
-              </panes>
-            </Accordion>
+            <Label fx:id="statusLabel" alignment="CENTER" contentDisplay="CENTER" text="Status" textAlignment="CENTER">
+               <font>
+                  <Font size="24.0" />
+               </font></Label>
+            <FlowPane fx:id="widgets" orientation="VERTICAL" prefHeight="500.0" prefWidth="1920.0" />
+            <LineChart fx:id="chart" createSymbols="false" title="Power Chart">
+               <xAxis>
+                  <NumberAxis label="Timestamp" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis label="Power" side="LEFT" />
+               </yAxis>
+            </LineChart>
          </children>
       </VBox>
-   </children>
-</FlowPane>
+   </center>
+   <bottom>
+      <AnchorPane fx:id="logs" prefHeight="300.0" prefWidth="1920.0" BorderPane.alignment="CENTER" />
+   </bottom>
+</BorderPane>
