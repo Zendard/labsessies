@@ -71,12 +71,16 @@ public class DashboardControllerSimple {
 
         dashboardModel.getGeneratedPowerSeries().setName("Generated Power");
         dashboardModel.getUsedPowerSeries().setName("Used Power");
+        dashboardModel.getNetPowerSeries().setName("Net Power");
 
         // Voeg de data series toe aan de grafiek
         chart.getData().add(dashboardModel.getGeneratedPowerSeries());
         dashboardModel.getGeneratedPowerSeries().getNode().setStyle("-fx-stroke:#00ff00;");
         chart.getData().add(dashboardModel.getUsedPowerSeries());
         dashboardModel.getUsedPowerSeries().getNode().setStyle("-fx-stroke:#ff0000;");
+        chart.getData().add(dashboardModel.getNetPowerSeries());
+        dashboardModel.getNetPowerSeries().getNode().setStyle("-fx-stroke:#000000;");
+
         chart.getXAxis().setAutoRanging(true);
         chart.getYAxis().setAutoRanging(true);
 
@@ -95,6 +99,7 @@ public class DashboardControllerSimple {
             // Voeg nieuwe gegevens toe aan de series
             dashboardModel.getGeneratedPowerSeries().getData().add(new XYChart.Data<>(timestamp, generatedPower));
             dashboardModel.getUsedPowerSeries().getData().add(new XYChart.Data<>(timestamp, -usedPower));
+            dashboardModel.getNetPowerSeries().getData().add(new XYChart.Data<>(timestamp, generatedPower-usedPower));
         });
 
         // Voeg automatisch widget panels toe als we device-data events ontvangen
@@ -135,6 +140,7 @@ public class DashboardControllerSimple {
     private void resetChart(){
         dashboardModel.getUsedPowerSeries().getData().clear();
         dashboardModel.getGeneratedPowerSeries().getData().clear();
+        dashboardModel.getNetPowerSeries().getData().clear();
         baseTimestamp=System.currentTimeMillis();
         dashboardModel.setStatusMessage("Reset chart");
     }

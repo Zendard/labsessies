@@ -27,7 +27,12 @@ public class Smartmeter extends Grabber implements Runnable{
         JSONObject json = new JSONObject(event.getPayload());
         Double  power   =  json.getDouble("power");
         String id = json.getString("id");
-        vermogenPerDevice.put(id, power);
+
+        // Negeer batterijen voor vermogens
+        if (!json.getString("device-type").equals("Battery")) {
+            vermogenPerDevice.put(id, power);
+        }
+
         super.analyseEvent(event);
         }
     }

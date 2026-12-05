@@ -15,6 +15,7 @@ public class DashboardModel {
             FXCollections.observableArrayList();
     private final XYChart.Series<Integer,Integer> usedPowerSeries=new XYChart.Series<>();
     private final XYChart.Series<Integer,Integer> generatedPowerSeries=new XYChart.Series<>();
+    private final XYChart.Series<Integer,Integer> netPowerSeries=new XYChart.Series<>();
 
     private final static DashboardModel model = new DashboardModel();
 
@@ -34,6 +35,7 @@ public class DashboardModel {
     }
     public XYChart.Series<Integer,Integer> getUsedPowerSeries(){return usedPowerSeries;}
     public XYChart.Series<Integer,Integer> getGeneratedPowerSeries(){return generatedPowerSeries;}
+    public XYChart.Series<Integer,Integer> getNetPowerSeries(){return netPowerSeries;}
 
 
 }
