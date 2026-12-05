@@ -1,6 +1,7 @@
 package main;
 
 import gui.LoginWindow;
+import gui.devices.SolarPanels;
 import gui.devices.WashingMachine;
 import javafx.stage.Stage;
 
@@ -15,8 +16,8 @@ public class Main extends javafx.application.Application {
         }
 
         public static void main(String[] args) {
-            var WM=new WashingMachine("WM-0");
-            WM.startDevice();
+            new WashingMachine("WM-0").startDevice();
+            new SolarPanels("SP-1").startDevice();
             launch(args);
         }
 

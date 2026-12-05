@@ -36,7 +36,8 @@ public class Smartmeter extends Grabber implements Runnable{
         double som=0;
         for(Double vermogen: vermogenPerDevice.values()){
             if(vermogen<0){
-                som+=vermogen;
+                // Vermogen is negatief en totale load positief
+                som -= vermogen;
             }
         }
         return som;
