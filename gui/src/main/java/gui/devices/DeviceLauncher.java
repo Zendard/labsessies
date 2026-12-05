@@ -58,7 +58,7 @@ public class DeviceLauncher {
             System.out.println("Gestart: " + type + " " + id);
         }
 
-        // 4. Wachten: de toestel-threads zijn daemon -> zonder dit stopt de JVM meteen
+        // 4. Wachten: de toestel-threads zijn daemon → zonder dit stopt de JVM meteen
         System.out.println("Druk op Enter om te stoppen...");
         new Scanner(System.in).nextLine();
 
