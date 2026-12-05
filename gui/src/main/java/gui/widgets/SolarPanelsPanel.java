@@ -23,15 +23,8 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-/**
- * Widget die zonnepanelen voorstelt. Laadt zijn eigen SolarPanels.fxml;
- * de root daarvan komt in getContent() terecht.
- *
- * Deze klasse is enkel VIEW: ze tekent wat je haar vertelt via showData(...).
- * Ze beslist zelf niets over aan/uit; dat komt uit de device-data van het toestel.
- */
-public class SolarPanelsPanel extends WidgetPanel {
-    /** Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk. */
+public class SolarPanelsPanel extends DevicePanel {
+    // Maximaal vermogen van de simulatie (5000 W * 1.5), voor de balk.
     private static final double MAX_POWER = 7500.0;
 
     private static final Color DAY_SKY = Color.web("#bfe3ff");
@@ -39,31 +32,34 @@ public class SolarPanelsPanel extends WidgetPanel {
     private static final Color PANEL_ON = Color.web("#2b6cb0");
     private static final Color PANEL_OFF = Color.web("#2b4c7e");
 
-    @FXML private Rectangle sky;
-    @FXML private Group sun;
-    @FXML private Polygon panel;
-    @FXML private Line glare;
-    @FXML private Circle ledLight;
-    @FXML private Label idLabel;
-    @FXML private Label powerLabel;
-    @FXML private ProgressBar outputBar;
-    @FXML private Label statusLabel;
-    @FXML private Button startButton;
-    @FXML private Button stopButton;
+    @FXML
+    private Rectangle sky;
+    @FXML
+    private Group sun;
+    @FXML
+    private Polygon panel;
+    @FXML
+    private Line glare;
+    @FXML
+    private Circle ledLight;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label powerLabel;
+    @FXML
+    private ProgressBar outputBar;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button stopButton;
 
     private RotateTransition sunSpin;
     private FadeTransition glareBlink;
 
-    private final String id;
-    private final Smartmeter smartmeter;
-
-    /**
-     * Optie B: de widget krijgt zijn toestel-id en de Smartmeter mee.
-     * Daarna createWidgetPanel() oproepen om de FXML te laden.
-     */
     public SolarPanelsPanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id, smartmeter);
     }
 
     @Override
@@ -102,33 +98,22 @@ public class SolarPanelsPanel extends WidgetPanel {
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
 
-    /** Enkel device-data van MIJN toestel gebruiken; al de rest negeren. */
+    // Enkel device-data van MIJN toestel gebruiken; rest negeren.
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        if (event == null || !event.getType().equals("device-data")) return;
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+
+        if (!json.getString("id").equals(id)) return;
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
 
-    /** Toont welk toestel deze widget voorstelt. */
     public void showId(String id) {
         idLabel.setText("id: " + id);
     }
 
-    /**
-     * Past de tekening aan aan de laatst ontvangen device-data.
-     * Moet op de FX-thread opgeroepen worden.
-     *
-     * @param on    state uit de device-data
-     * @param power power uit de device-data (W, positief = productie)
-     */
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", power));
-        outputBar.setProgress(Math.max(0, Math.min(1, power / MAX_POWER)));
+        outputBar.setProgress(Math.clamp(power / MAX_POWER, 0, 1));
 
         if (on) {
             sky.setFill(DAY_SKY);
@@ -154,7 +139,6 @@ public class SolarPanelsPanel extends WidgetPanel {
 
     @FXML
     private void start() {
-        // Enkel een VERZOEK: de view past zich pas aan als het toestel state=true meldt.
         smartmeter.sendAction(id, "start");
     }
 

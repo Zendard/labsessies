@@ -12,36 +12,38 @@ public class Connection {
     private final ObjectInputStream reader;
     private final ObjectOutputStream writer;
     private final Socket socket;
+    private ReceiverThread receiverThread;
 
-    public Connection(InetAddress host, int port) throws IOException {
-        super();
-        socket = new Socket(host, port);
-        writer = new ObjectOutputStream(socket.getOutputStream());
-        writer.flush();
-        reader = new ObjectInputStream(socket.getInputStream());
+    public Connection(final InetAddress host, final int port) throws IOException {
+        this.socket = new Socket(host, port);
+        this.writer = new ObjectOutputStream(this.socket.getOutputStream());
+        this.writer.flush();
+        this.reader = new ObjectInputStream(this.socket.getInputStream());
     }
 
-    public Connection(Socket socket) throws IOException {
-        super();
+    public Connection(final Socket socket) throws IOException {
         this.socket = socket;
-        writer = new ObjectOutputStream(socket.getOutputStream());
-        writer.flush();
-        reader = new ObjectInputStream(socket.getInputStream());
+        this.writer = new ObjectOutputStream(socket.getOutputStream());
+        this.writer.flush();
+        this.reader = new ObjectInputStream(socket.getInputStream());
     }
 
-    public void send(Event e) throws IOException {
-        writer.writeObject(e);
+    public void send(final Event e) throws IOException {
+        this.writer.writeObject(e);
     }
 
-    public void receive(Network network) {
-        ReceiverThread receiverThread = new ReceiverThread(network, reader);
-        receiverThread.start();
+    // Start ReceiverThread zodat main thread niet blokkeert
+    public void receive(final Network network) {
+        this.receiverThread = new ReceiverThread(network, this.reader);
+        this.receiverThread.start();
     }
 
     public void close() {
         try {
-            socket.close();
-        } catch (IOException e) {
+            // Stop de receiverthread als er een gestart is
+            if (null != receiverThread) this.receiverThread.terminate();
+            this.socket.close();
+        } catch (final IOException e) {
             throw new RuntimeException(e);
         }
     }
@@ -50,8 +52,9 @@ public class Connection {
 class ReceiverThread extends Thread {
     private final Network network;
     private final ObjectInputStream reader;
+    private boolean running = true;
 
-    protected ReceiverThread(Network network, ObjectInputStream reader) {
+    protected ReceiverThread(final Network network, final ObjectInputStream reader) {
         this.network = network;
         this.reader = reader;
     }
@@ -59,17 +62,20 @@ class ReceiverThread extends Thread {
     @Override
     public void run() {
         try {
-            while (true) {
-
-                Event e = null;
-                e = (Event) reader.readObject();
-
-                network.publishEvent(e);
+            while (this.running) {
+                Object e;
+                e = this.reader.readObject();
+                System.out.println(e);
+                this.network.publishEvent((Event) e);
             }
-        } catch (IOException e) {
-            System.out.println("Verbinding verbroken.");
-        } catch (Exception e) {
+        } catch (final IOException e) {
+            System.out.println("Verbinding verbroken: "+e);
+        } catch (final Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void terminate() {
+        this.running = false;
     }
 }

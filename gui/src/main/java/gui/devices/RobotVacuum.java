@@ -1,8 +1,7 @@
 package gui.devices;
 
-/** Consumer: verbruikt een klein vermogen zolang hij aan het kuisen is. */
 public class RobotVacuum extends Device {
-    private static final double VERMOGEN = -50; // negatief = verbruik
+    private volatile double vermogen = -200; //negatief vermogen betekent verbruiker
 
     public RobotVacuum(String id) {
         super(id, "RobotVacuum");
@@ -10,6 +9,19 @@ public class RobotVacuum extends Device {
 
     @Override
     protected double computePower() {
-        return isOn() ? VERMOGEN : 0.0;
+
+        if (this.isOn()) {
+            return this.vermogen;
+        } else {
+            return 0.0;
+        }
+    }
+
+    public double getVermogen() {
+        return vermogen;
+    }
+
+    public void setVermogen(double vermogen) {
+        this.vermogen = vermogen;
     }
 }

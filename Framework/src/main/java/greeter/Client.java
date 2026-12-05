@@ -2,6 +2,7 @@ package greeter;
 import java.net.*;
 import java.io.*;
 
+@SuppressWarnings("ALL")
 public class Client {
 	public static void main(String[] args) {
 		InetAddress host = null;

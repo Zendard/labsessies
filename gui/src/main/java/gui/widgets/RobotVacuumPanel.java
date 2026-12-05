@@ -19,30 +19,36 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-public class RobotVacuumPanel extends WidgetPanel {
+public class RobotVacuumPanel extends DevicePanel {
 
     private static final double DRIVE_DISTANCE = 95.0;
 
-    @FXML private Group robot;
-    @FXML private Group brush;
-    @FXML private Circle led;
-    @FXML private Label idLabel;
-    @FXML private Label powerLabel;
-    @FXML private Label statusLabel;
-    @FXML private Button startButton;
-    @FXML private Button stopButton;
+    @FXML
+    private Group robot;
+    @FXML
+    private Group brush;
+    @FXML
+    private Circle led;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label powerLabel;
+    @FXML
+    private Label statusLabel;
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button stopButton;
 
     private TranslateTransition drive;
     private RotateTransition brushSpin;
 
-    private final String id;
-    private final Smartmeter smartmeter;
-    //constructor met id en smartmeter, worden pas bij initialize gekopelt om nullpointerexceptions te voorkomen
+    // Constructor met id en smartmeter, worden pas bij initialize gekoppeld om NullPointerExceptions te voorkomen
     public RobotVacuumPanel(String id, Smartmeter smartmeter) {
-        this.id = id;
-        this.smartmeter = smartmeter;
+        super(id, smartmeter);
     }
-    //we creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
+
+    // We creëren de widget door de instructies uit een xml te halen, de loader bouwt hem dan.
     @Override
     public RobotVacuumPanel createWidgetPanel() {
         FXMLLoader loader = new FXMLLoader(RobotVacuumPanel.class.getResource("RobotVacuum.fxml"));
@@ -54,8 +60,9 @@ public class RobotVacuumPanel extends WidgetPanel {
         }
         return this;
     }
-    //animatie worden gedefineert
-    //we registreren de objecten  bij de smartmeter (ster van het netwerk)
+
+    // Animatie worden gedefinieerd
+    // We registreren de objecten bij de smartmeter (ster van het netwerk)
     @FXML
     private void initialize() {
         drive = new TranslateTransition(Duration.seconds(1.5), robot);
@@ -65,7 +72,7 @@ public class RobotVacuumPanel extends WidgetPanel {
         drive.setCycleCount(Animation.INDEFINITE);
 
         brushSpin = new RotateTransition(Duration.seconds(0.4), brush);
-        brushSpin.setByAngle(360);
+        brushSpin.setByAngle(360.0);
         brushSpin.setCycleCount(Animation.INDEFINITE);
         brushSpin.setInterpolator(Interpolator.LINEAR);
 
@@ -73,20 +80,16 @@ public class RobotVacuumPanel extends WidgetPanel {
 
         smartmeter.currentEventProperty().addListener((obs, oud, nieuw) -> verwerk(nieuw));
     }
-    /*verwerken van event dat naar de panel gestuurd is, deze events komen van het device-object dat achter deze widget zit en geeft
-    de nodige data die ons vertellen wat er gebeurt in het model
-     */
+
     private void verwerk(Event event) {
-        if (event == null || !event.getType().equals("device-data")) {
-            return;
-        }
+        if (event == null || !event.getType().equals("device-data")) return;
         JSONObject json = new JSONObject(event.getPayload());
-        if (!json.getString("id").equals(id)) {
-            return;
-        }
+
+        if (!json.getString("id").equals(id)) return;
+
         showData(json.getBoolean("state"), json.getDouble("power"));
     }
-    //verwerking van de data uit het "RobotVacuum-model"
+
     public void showData(boolean on, double power) {
         powerLabel.setText(String.format("%.0f W", Math.abs(power)));
         startButton.setDisable(on);
@@ -110,7 +113,8 @@ public class RobotVacuumPanel extends WidgetPanel {
             led.setFill(Color.DODGERBLUE);
         }
     }
-    //het resp. opstarten en afsluiten van het echte toestel via een bericht via de smartmeter
+
+    // Het resp. opstarten en afsluiten van het echte toestel via een bericht via de smartmeter
     @FXML
     private void start() {
         smartmeter.sendAction(id, "start");

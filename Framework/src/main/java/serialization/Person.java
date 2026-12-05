@@ -1,6 +1,7 @@
 package serialization;
 import java.io.*;
 
+@SuppressWarnings("ALL")
 public class Person implements Serializable {
 	private String firstName,lastName;
 	private PhoneNumber number;

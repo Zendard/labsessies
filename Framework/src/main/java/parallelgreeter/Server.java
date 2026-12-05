@@ -8,6 +8,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 
+@SuppressWarnings("ALL")
 public class Server {
 
     public static void main(String[] args) {

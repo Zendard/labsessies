@@ -1,13 +1,12 @@
 package gui.dashboard;
 
 import gui.MainWindow;
-import javafx.collections.ListChangeListener;
+import gui.grabber.Smartmeter;
+import gui.widgets.WidgetPanel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
-import gui.widgets.BatteryPanel;
-import gui.widgets.RobotVacuumPanel;
-import gui.widgets.WashingMachinePanel;
-import gui.widgets.WidgetPanel;
+import javafx.stage.Stage;
+import network.Network;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -18,8 +17,16 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
     private DashboardModel model;
     private AnchorPane content;
 
-    public void createDashboardPanel() {
-        //FXMLLOADER aanmaken
+    public void createDashboardPanel(Smartmeter grabber, Network network, Stage primaryStage) {
+        //controller en model koppelen
+        this.setController(DashboardControllerSimple.getController());
+        this.setModel(DashboardModel.getDashboardModel());
+        this.getController().setDashboardModel(this.getModel());
+        this.getController().setGrabber(grabber);
+        this.getController().setNetwork(network);
+        this.getController().setPrimaryStage(primaryStage);
+
+        // FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
         // FXML-bestand inladen
         loader.setController(DashboardControllerSimple.getController());
@@ -29,42 +36,25 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        //controller en model koppelen
-        this.setController(DashboardControllerSimple.getController());
-        this.setModel(DashboardModel.getDashboardModel());
-        //de placeholder widget laten luisteren naar de observerlijst
-        DashboardModel.getDashboardModel().getWidgets().addListener((ListChangeListener<WidgetPanel>) change -> {
-            while (change.next()) {
-                for (WidgetPanel widget : change.getAddedSubList()) {
-                    controller.getPlaceholder().getChildren().add(widget.getContent() );
-                }
-            }
-        });
-
-        /*
-        DashboardModel.getDashboardModel().getWidgets().add(new BatteryPanel().createWidgetPanel());
-        DashboardModel.getDashboardModel().getWidgets().add(new RobotVacuumPanel().createWidgetPanel());
-         test-widget weg: WashingMachinePanel heeft nu (id, smartmeter) nodig -> komt via DashboardManager (stap 4)
-         DashboardModel.getDashboardModel().getWidgets().add(new WashingMachinePanel().createWidgetPanel());
-         */
-    }
-    //getter- en setter-methode voor content
-    /*
-    public void setContent(AnchorPane content) {
-        this.content = content;
     }
 
-    public AnchorPane getContent() {
-        return content;
-    }
-    */
     //getter- en setter controller
-    public void setController(DashboardControllerSimple controller){this.controller=controller;}
-    public DashboardControllerSimple getController(){return this.controller;}
+    public void setController(DashboardControllerSimple controller) {
+        this.controller = controller;
+    }
+
+    public DashboardControllerSimple getController() {
+        return this.controller;
+    }
 
     //getter en setter model
-    public void setModel(DashboardModel model){this.model=model;}
-    public DashboardModel getModel(){return this.model;}
+    public void setModel(DashboardModel model) {
+        this.model = model;
+    }
+
+    public DashboardModel getModel() {
+        return this.model;
+    }
 
     @Override
     public void propertyChange(PropertyChangeEvent propertyChangeEvent) {

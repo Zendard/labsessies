@@ -4,7 +4,7 @@ import eventbroker.Event;
 import eventbroker.EventBroker;
 import eventbroker.EventListener;
 import eventbroker.EventPublisher;
-
+import gui.logger.LogManager;
 import org.json.JSONObject;
 
 //Template-methode patroon
@@ -12,28 +12,27 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
 
     private final String id;
     private final String deviceType;
-    private volatile boolean state=false;
-
     private final Thread runningThread;
+    private volatile boolean state = false;
     private volatile boolean running;
 
-    public Device(String id, String deviceType){
-        this.id=id;
-        this.deviceType=deviceType;
+    public Device(String id, String deviceType) {
+        this.id = id;
+        this.deviceType = deviceType;
 
-        EventBroker.getEventBroker().addEventListener("device-action",this);
+        EventBroker.getEventBroker().addEventListener("device-action", this);
 
-        this.runningThread=new Thread(this,id+deviceType);
+        this.runningThread = new Thread(this, id + deviceType);
         runningThread.setDaemon(true);
 
     }
 
     @Override
     public void run() {
-        while(running) {
+        while (running) {
             JSONObject json = new JSONObject();
 
-            json.put("deviceType",this.deviceType);
+            json.put("device-type", this.deviceType);
             json.put("id", this.id);
             json.put("power", this.computePower());
             json.put("state", this.state);
@@ -44,28 +43,31 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-               System.out.println("Er is iets fout met " + this.id + this.deviceType);
-               running=false;
+                LogManager.error("Er is iets fout met " + this.id + this.deviceType);
+                running = false;
             }
         }
     }
+
     public void startDevice() {
-            running = true;
-            runningThread.start();
-
-
+        running = true;
+        runningThread.start();
     }
 
     @Override
     public void handleEvent(Event e) {
+        // Behandel enkel device-action events
+        if (!e.getType().equals("device-action")) return;
+
         JSONObject json = new JSONObject(e.getPayload());
 
-        String  doel   = json.getString("targetId");
+        String doel = json.getString("targetId");
         String action = json.getString("action");
-        if(doel.equals(this.id)){
-            switch (action){
-                case "start" -> this.state=true;
-                case "stop" -> this.state=false;
+
+        if (doel.equals(this.id)) {
+            switch (action) {
+                case "start" -> this.state = true;
+                case "stop" -> this.state = false;
             }
         }
     }
@@ -79,9 +81,14 @@ public abstract class Device extends EventPublisher implements EventListener, Ru
     public boolean isOn() {
         return state;
     }
-    protected void setState(boolean state){this.state=state;}
+
+    protected void setState(boolean state) {
+        this.state = state;
+    }
+
     @Override
     public void terminate() {
-        running=false;
+        setState(false);
+        running = false;
     }
 }

@@ -1,32 +1,28 @@
 package eventbroker;
 
-import network.Network;
-
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Set;
 
 final public class EventBroker implements Runnable {
 
+    private final static EventBroker broker = new EventBroker();
     private final HashMap<String, Set<EventListener>> listeners = new HashMap<>();
     private final Set<EventListener> listenersList = new HashSet<>();
     private final Thread thread = new Thread(this);
-    private final static EventBroker broker = new EventBroker();
     private final LinkedList<QueueItem> queue = new LinkedList<>();
-
-    private EventBroker() {
-        this.listeners.put("*", new HashSet<>());
-    }
-
     private final Object queueLock = new Object();
     private boolean moetStoppen;
-
-
-    private record QueueItem(Event event, EventPublisher source) {
+    private EventBroker() {
+        this.listeners.put("*", new HashSet<>());
     }
 
     public static EventBroker getEventBroker() {
         return broker;
     }
 
+    // Zonder extra argument -> Luister naar elk event type
     public void addEventListener(EventListener s) {
         listeners.get("*").add(s);
         listenersList.add(s);
@@ -43,6 +39,7 @@ final public class EventBroker implements Runnable {
         }
     }
 
+    // Zonder extra argument -> Remove voor elk type event
     public void removeEventListener(EventListener s) {
         listenersList.remove(s);
         for (Set<EventListener> i : listeners.values()) {
@@ -64,7 +61,7 @@ final public class EventBroker implements Runnable {
     private void process(EventPublisher source, Event e) {
         for (EventListener l : listeners.getOrDefault(e.type, new HashSet<>())) {
             if (l != source) {
-                l.handleEvent(e); // prevent loops !
+                l.handleEvent(e); // prevent loops!
             }
         }
         for (EventListener l : listeners.get("*")) {
@@ -108,5 +105,8 @@ final public class EventBroker implements Runnable {
         for (EventListener l : listenersList) {
             l.terminate();                   // daarna pas de listeners afsluiten
         }
+    }
+
+    private record QueueItem(Event event, EventPublisher source) {
     }
 }

@@ -1,6 +1,7 @@
 package serialization;
 import java.io.*;
 
+@SuppressWarnings("ALL")
 public class PhoneNumber implements Serializable{
 	private String countryCode,areaCode,number;
 	public PhoneNumber(String countryCode,String areaCode,String number){
