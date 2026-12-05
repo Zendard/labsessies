@@ -23,7 +23,7 @@ public class MainWindow extends Scene {
         });
         var dashboard = new DashboardPanel();
         var smartmeter = new Smartmeter();
-        dashboard.createDashboardPanel(smartmeter);
+        dashboard.createDashboardPanel(smartmeter,network,primaryStage);
         new DashboardManager(smartmeter);
 
 

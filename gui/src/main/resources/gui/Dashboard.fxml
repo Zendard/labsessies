@@ -26,6 +26,11 @@
                 <MenuItem mnemonicParsing="false" onAction="#resetChart" text="Reset" />
               </items>
             </Menu>
+            <Menu mnemonicParsing="false" text="Network">
+              <items>
+                <MenuItem mnemonicParsing="false" onAction="#handleConnect" text="Connect" />
+              </items>
+            </Menu>
          </menus>
       </MenuBar>
    </top>

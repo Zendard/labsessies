@@ -1,6 +1,7 @@
 package gui.dashboard;
 
 
+import gui.ConnectWindow;
 import gui.grabber.Smartmeter;
 import gui.logger.LogManager;
 import gui.widgets.*;
@@ -11,6 +12,9 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import network.Network;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -20,8 +24,10 @@ public class DashboardControllerSimple {
     private final static DashboardControllerSimple controller = new DashboardControllerSimple();
     private DashboardModel dashboardModel;
     private Smartmeter grabber;
+    private Network network;
     private int id = 0;
     private long baseTimestamp = System.currentTimeMillis();
+    private Stage primaryStage;
 
     @FXML
     private LineChart<Integer, Integer> chart;
@@ -42,6 +48,14 @@ public class DashboardControllerSimple {
 
     public void setDashboardModel(DashboardModel model) {
         this.dashboardModel = model;
+    }
+
+    public void setNetwork(Network network) {
+        this.network=network;
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage=primaryStage;
     }
 
     public void setGrabber(Smartmeter grabber) {
@@ -143,5 +157,15 @@ public class DashboardControllerSimple {
         dashboardModel.getNetPowerSeries().getData().clear();
         baseTimestamp=System.currentTimeMillis();
         dashboardModel.setStatusMessage("Reset chart");
+    }
+
+    @FXML
+    private void handleConnect(){
+        final Stage dialogStage = new Stage();
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.initOwner(primaryStage);
+        var dialogScene = new ConnectWindow(dialogStage,network);
+        dialogStage.setScene(dialogScene);
+        dialogStage.show();
     }
 }

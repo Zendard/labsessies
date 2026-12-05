@@ -32,16 +32,11 @@ public class Network extends EventPublisher implements EventListener {
         EventBroker.getEventBroker().addEventListener(this);
     }
 
-    public void connect(InetAddress host, int port) {
-        try {
+    public void connect(InetAddress host, int port) throws IOException {
             Socket socket = new Socket(host, port);
             Connection connection = new Connection(socket);
             connection.receive(this);
             connections.add(connection);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
     }
 
     public void connect(Socket socket) {

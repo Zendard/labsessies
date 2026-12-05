@@ -6,6 +6,8 @@ import gui.widgets.WidgetPanel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
 import gui.widgets.DevicePanel;
+import javafx.stage.Stage;
+import network.Network;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -16,12 +18,14 @@ public class DashboardPanel extends WidgetPanel implements PropertyChangeListene
     private DashboardModel model;
     private AnchorPane content;
 
-    public void createDashboardPanel(Smartmeter grabber) {
+    public void createDashboardPanel(Smartmeter grabber, Network network, Stage primaryStage) {
         //controller en model koppelen
         this.setController(DashboardControllerSimple.getController());
         this.setModel(DashboardModel.getDashboardModel());
         this.getController().setDashboardModel(this.getModel());
         this.getController().setGrabber(grabber);
+        this.getController().setNetwork(network);
+        this.getController().setPrimaryStage(primaryStage);
 
         //FXMLLOADER aanmaken
         FXMLLoader loader = new FXMLLoader();
