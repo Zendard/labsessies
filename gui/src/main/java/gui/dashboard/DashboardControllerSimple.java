@@ -136,6 +136,9 @@ public class DashboardControllerSimple {
         // Verwijder uit inventory
         Inventory.getInstance().getDetectedEntities().clear();
 
+        // Smartmeter weer toevoegen
+        Inventory.getInstance().getDetectedEntities().add(new Entity("SmartMeter","SM"));
+
         dashboardModel.setStatusMessage("Removed devices");
         LogManager.log("Removed devices");
     }

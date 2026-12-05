@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Smartmeter extends Grabber implements Runnable {
     // Threadsafe hashmap
     private final ConcurrentHashMap<String, Double> vermogenPerDevice = new ConcurrentHashMap<>();
-    private final Thread runningThread = new Thread(this, "smartmeter");
+    private Thread runningThread = new Thread(this, "smartmeter");
     private final EventPublisher publisher = new EventPublisher();
     private volatile boolean running = false;
 
@@ -64,6 +64,7 @@ public class Smartmeter extends Grabber implements Runnable {
             json.put("used-power", this.getTotalLoad());
             json.put("generated-power", this.getPVGeneration());
             json.put("timestamp", System.currentTimeMillis());
+            json.put("smartmeter-state",running);
 
             String tekst = json.toString();
             this.publisher.publishEvent(new Event("smartmeter-data", tekst));
@@ -78,12 +79,19 @@ public class Smartmeter extends Grabber implements Runnable {
 
     public void startSmartmeter() {
         this.running = true;
+        Inventory.getInstance().addEntity(new Entity("SmartMeter","SM"));
+        this.runningThread = new Thread(this, "smartmeter");
         this.runningThread.start();
     }
 
     @Override
     public void terminate() {
         this.running = false;
+        try {
+            this.runningThread.join();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void sendAction(String id, String action) {
