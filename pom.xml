@@ -17,7 +17,6 @@
     <modules>
         <module>Framework</module>
         <module>Main</module>
-        <module>gui</module>
     </modules>
 
 </project>
